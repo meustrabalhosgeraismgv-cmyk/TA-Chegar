@@ -1,0 +1,2581 @@
+{
+  "version": "2025.1",
+  "source": "Lei n.º 14/24, de 5 de Setembro de 2024 (21 províncias e 326 municípios); coordenadas GeoNames/Nominatim (OpenStreetMap); lista comunitária AngolaGeoDivisao (CC BY 4.0) validada contra a lei.",
+  "totals": {
+    "provinces": 21,
+    "municipalities": 326
+  },
+  "provinces": [
+    {
+      "id": "bengo",
+      "name": "Bengo",
+      "seat": "Dande",
+      "municipalities": [
+        {
+          "id": "bengo-ambriz",
+          "name": "Ambriz",
+          "lat": -7.84632,
+          "lng": 13.10784,
+          "bairros": []
+        },
+        {
+          "id": "bengo-barra-do-dande",
+          "name": "Barra do Dande",
+          "lat": -8.47175,
+          "lng": 13.37011,
+          "bairros": []
+        },
+        {
+          "id": "bengo-bula-atumba",
+          "name": "Bula Atumba",
+          "lat": -8.67417,
+          "lng": 14.797,
+          "bairros": []
+        },
+        {
+          "id": "bengo-dande",
+          "name": "Dande",
+          "lat": -8.58275,
+          "lng": 13.660079,
+          "bairros": []
+        },
+        {
+          "id": "bengo-muxaluando",
+          "name": "Muxaluando",
+          "lat": -8.12307,
+          "lng": 14.28838,
+          "bairros": []
+        },
+        {
+          "id": "bengo-nambuangongo",
+          "name": "Nambuangongo",
+          "lat": -8.01728,
+          "lng": 14.19973,
+          "bairros": []
+        },
+        {
+          "id": "bengo-pango-aluquem",
+          "name": "Pango Aluquém",
+          "lat": -8.71311,
+          "lng": 14.46292,
+          "bairros": []
+        },
+        {
+          "id": "bengo-panguila",
+          "name": "Panguila",
+          "lat": -8.69335,
+          "lng": 13.44914,
+          "bairros": []
+        },
+        {
+          "id": "bengo-piri",
+          "name": "Piri",
+          "lat": -8.53412,
+          "lng": 14.43555,
+          "bairros": []
+        },
+        {
+          "id": "bengo-quibaxe",
+          "name": "Quibaxe",
+          "lat": -8.50055,
+          "lng": 14.58589,
+          "bairros": []
+        },
+        {
+          "id": "bengo-quicunzo",
+          "name": "Quicunzo",
+          "lat": -8.18193,
+          "lng": 14.45127,
+          "bairros": []
+        },
+        {
+          "id": "bengo-ucua",
+          "name": "Úcua",
+          "lat": -8.65157,
+          "lng": 14.15653,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "benguela",
+      "name": "Benguela",
+      "seat": "Benguela",
+      "municipalities": [
+        {
+          "id": "benguela-babaera",
+          "name": "Babaera",
+          "lat": -12.89916,
+          "lng": 14.80476,
+          "bairros": []
+        },
+        {
+          "id": "benguela-baia-farta",
+          "name": "Baía Farta",
+          "lat": -12.60417,
+          "lng": 13.19667,
+          "bairros": []
+        },
+        {
+          "id": "benguela-balombo",
+          "name": "Balombo",
+          "lat": -12.35426,
+          "lng": 14.77232,
+          "bairros": []
+        },
+        {
+          "id": "benguela-benguela",
+          "name": "Benguela",
+          "lat": -12.57674,
+          "lng": 13.40268,
+          "bairros": []
+        },
+        {
+          "id": "benguela-biopio",
+          "name": "Biópio",
+          "lat": -12.46672,
+          "lng": 13.73695,
+          "bairros": []
+        },
+        {
+          "id": "benguela-bocoio",
+          "name": "Bocoio",
+          "lat": -12.47017,
+          "lng": 14.13688,
+          "bairros": []
+        },
+        {
+          "id": "benguela-bolonguera",
+          "name": "Bolonguera",
+          "lat": -13.54492,
+          "lng": 13.57744,
+          "bairros": []
+        },
+        {
+          "id": "benguela-caimbambo",
+          "name": "Caimbambo",
+          "lat": -13.02172,
+          "lng": 14.00283,
+          "bairros": []
+        },
+        {
+          "id": "benguela-canhamela",
+          "name": "Canhamela",
+          "lat": -13.25761,
+          "lng": 14.08789,
+          "bairros": []
+        },
+        {
+          "id": "benguela-capupa",
+          "name": "Capupa",
+          "lat": -13.44249,
+          "lng": 14.27974,
+          "bairros": []
+        },
+        {
+          "id": "benguela-catengue",
+          "name": "Catengue",
+          "lat": -13.02973,
+          "lng": 13.73774,
+          "bairros": []
+        },
+        {
+          "id": "benguela-catumbela",
+          "name": "Catumbela",
+          "lat": -12.43002,
+          "lng": 13.54677,
+          "bairros": []
+        },
+        {
+          "id": "benguela-chicuma",
+          "name": "Chicuma",
+          "lat": -13.44042,
+          "lng": 14.8724,
+          "bairros": []
+        },
+        {
+          "id": "benguela-chila",
+          "name": "Chila",
+          "lat": -12.06937,
+          "lng": 14.48665,
+          "bairros": []
+        },
+        {
+          "id": "benguela-chindumbo",
+          "name": "Chindumbo",
+          "lat": -11.95,
+          "lng": 14.46667,
+          "bairros": []
+        },
+        {
+          "id": "benguela-chongoroi",
+          "name": "Chongorói",
+          "lat": -13.57418,
+          "lng": 13.94062,
+          "bairros": []
+        },
+        {
+          "id": "benguela-cubal",
+          "name": "Cubal",
+          "lat": -13.03865,
+          "lng": 14.2455,
+          "bairros": []
+        },
+        {
+          "id": "benguela-dombe-grande",
+          "name": "Dombe Grande",
+          "lat": -12.95167,
+          "lng": 13.1025,
+          "bairros": []
+        },
+        {
+          "id": "benguela-egito-praia",
+          "name": "Egito Praia",
+          "lat": -11.9623,
+          "lng": 13.76438,
+          "bairros": []
+        },
+        {
+          "id": "benguela-ganda",
+          "name": "Ganda",
+          "lat": -13.01592,
+          "lng": 14.63502,
+          "bairros": []
+        },
+        {
+          "id": "benguela-iambala",
+          "name": "Iambala",
+          "lat": -13.36569,
+          "lng": 14.503,
+          "bairros": []
+        },
+        {
+          "id": "benguela-lobito",
+          "name": "Lobito",
+          "lat": -12.3644,
+          "lng": 13.53601,
+          "bairros": []
+        },
+        {
+          "id": "benguela-navegantes",
+          "name": "Navegantes",
+          "lat": -12.58997,
+          "lng": 13.39123,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "bie",
+      "name": "Bié",
+      "seat": "Cuito",
+      "municipalities": [
+        {
+          "id": "bie-andulo",
+          "name": "Andulo",
+          "lat": -11.48676,
+          "lng": 16.69663,
+          "bairros": []
+        },
+        {
+          "id": "bie-belo-horizonte",
+          "name": "Belo Horizonte",
+          "lat": -11.91357,
+          "lng": 16.89973,
+          "bairros": []
+        },
+        {
+          "id": "bie-calucinga",
+          "name": "Calucinga",
+          "lat": -11.324856,
+          "lng": 16.195135,
+          "bairros": []
+        },
+        {
+          "id": "bie-camacupa",
+          "name": "Camacupa",
+          "lat": -12.01667,
+          "lng": 17.48333,
+          "bairros": []
+        },
+        {
+          "id": "bie-cambandua",
+          "name": "Cambândua",
+          "lat": -12.66756,
+          "lng": 17.56522,
+          "bairros": []
+        },
+        {
+          "id": "bie-catabola",
+          "name": "Catabola",
+          "lat": -12.15,
+          "lng": 17.28333,
+          "bairros": []
+        },
+        {
+          "id": "bie-chicala",
+          "name": "Chicala",
+          "lat": -12.80429,
+          "lng": 17.06022,
+          "bairros": []
+        },
+        {
+          "id": "bie-chinguar",
+          "name": "Chinguar",
+          "lat": -12.55708,
+          "lng": 16.33805,
+          "bairros": []
+        },
+        {
+          "id": "bie-chipeta",
+          "name": "Chipeta",
+          "lat": -12.26439,
+          "lng": 17.12919,
+          "bairros": []
+        },
+        {
+          "id": "bie-chitembo",
+          "name": "Chitembo",
+          "lat": -13.55,
+          "lng": 16.63333,
+          "bairros": []
+        },
+        {
+          "id": "bie-cuemba",
+          "name": "Cuemba",
+          "lat": -12.15,
+          "lng": 18.08333,
+          "bairros": []
+        },
+        {
+          "id": "bie-cuito",
+          "name": "Cuito",
+          "lat": -12.38333,
+          "lng": 16.93333,
+          "bairros": []
+        },
+        {
+          "id": "bie-cunhinga",
+          "name": "Cunhinga",
+          "lat": -12.23333,
+          "lng": 16.78333,
+          "bairros": []
+        },
+        {
+          "id": "bie-luando",
+          "name": "Luando",
+          "lat": -11.61512,
+          "lng": 18.46716,
+          "bairros": []
+        },
+        {
+          "id": "bie-lubia",
+          "name": "Lúbia",
+          "lat": -11.02072,
+          "lng": 17.09554,
+          "bairros": []
+        },
+        {
+          "id": "bie-mumbue",
+          "name": "Mumbué",
+          "lat": -13.89541,
+          "lng": 17.2974,
+          "bairros": []
+        },
+        {
+          "id": "bie-nharea",
+          "name": "Nharêa",
+          "lat": -11.47512,
+          "lng": 16.96496,
+          "bairros": []
+        },
+        {
+          "id": "bie-ringoma",
+          "name": "Ringoma",
+          "lat": -12.39902,
+          "lng": 17.54367,
+          "bairros": []
+        },
+        {
+          "id": "bie-umpulo",
+          "name": "Umpulo",
+          "lat": -12.70392,
+          "lng": 17.6912,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "cabinda",
+      "name": "Cabinda",
+      "seat": "Cabinda",
+      "municipalities": [
+        {
+          "id": "cabinda-belize",
+          "name": "Belize",
+          "lat": -4.65,
+          "lng": 12.76667,
+          "bairros": []
+        },
+        {
+          "id": "cabinda-buco-zau",
+          "name": "Buco Zau",
+          "lat": -4.76667,
+          "lng": 12.55,
+          "bairros": []
+        },
+        {
+          "id": "cabinda-cabinda",
+          "name": "Cabinda",
+          "lat": -5.56198,
+          "lng": 12.19476,
+          "bairros": []
+        },
+        {
+          "id": "cabinda-cacongo",
+          "name": "Cacongo",
+          "lat": -5.23864,
+          "lng": 12.14428,
+          "bairros": []
+        },
+        {
+          "id": "cabinda-liambo",
+          "name": "Liambo",
+          "lat": -5.55709,
+          "lng": 12.28254,
+          "bairros": []
+        },
+        {
+          "id": "cabinda-massabi",
+          "name": "Massabi",
+          "lat": -4.96667,
+          "lng": 12.08333,
+          "bairros": []
+        },
+        {
+          "id": "cabinda-miconje",
+          "name": "Miconje",
+          "lat": -4.45,
+          "lng": 12.88333,
+          "bairros": []
+        },
+        {
+          "id": "cabinda-necuto",
+          "name": "Necuto",
+          "lat": -4.95,
+          "lng": 12.61667,
+          "bairros": []
+        },
+        {
+          "id": "cabinda-ngoio",
+          "name": "Ngoio",
+          "lat": -5.707122,
+          "lng": 12.269334,
+          "bairros": []
+        },
+        {
+          "id": "cabinda-tando-zinze",
+          "name": "Tando Zinze",
+          "lat": -5.36667,
+          "lng": 12.5,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "cuando",
+      "name": "Cuando",
+      "seat": "Mavinga",
+      "municipalities": [
+        {
+          "id": "cuando-cuito-cuanavale",
+          "name": "Cuito Cuanavale",
+          "lat": -15.16549,
+          "lng": 19.17405,
+          "bairros": []
+        },
+        {
+          "id": "cuando-dima",
+          "name": "Dima",
+          "lat": -15.37155,
+          "lng": 20.13923,
+          "bairros": []
+        },
+        {
+          "id": "cuando-dirico",
+          "name": "Dirico",
+          "lat": -17.98378,
+          "lng": 20.77762,
+          "bairros": []
+        },
+        {
+          "id": "cuando-luengue",
+          "name": "Luengue",
+          "lat": -16.70193,
+          "lng": 20.25794,
+          "bairros": []
+        },
+        {
+          "id": "cuando-luiana",
+          "name": "Luiana",
+          "lat": -17.50846,
+          "lng": 22.72938,
+          "bairros": []
+        },
+        {
+          "id": "cuando-mavinga",
+          "name": "Mavinga",
+          "lat": -15.79347,
+          "lng": 20.36374,
+          "bairros": []
+        },
+        {
+          "id": "cuando-mucusso",
+          "name": "Mucusso",
+          "lat": -18.02078,
+          "lng": 21.42566,
+          "bairros": []
+        },
+        {
+          "id": "cuando-rivungo",
+          "name": "Rivungo",
+          "lat": -16.33422,
+          "lng": 22.03579,
+          "bairros": []
+        },
+        {
+          "id": "cuando-xipundo",
+          "name": "Xipundo",
+          "lat": -16.67089,
+          "lng": 22.22069,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "cuanza-norte",
+      "name": "Cuanza-Norte",
+      "seat": "Cazengo",
+      "municipalities": [
+        {
+          "id": "cuanza-norte-aldeia-nova",
+          "name": "Aldeia Nova",
+          "lat": -8.61481,
+          "lng": 15.10991,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-norte-ambaca",
+          "name": "Ambaca",
+          "lat": -8.18812,
+          "lng": 15.37495,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-norte-banga",
+          "name": "Banga",
+          "lat": -8.73013,
+          "lng": 15.1669,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-norte-bolongongo",
+          "name": "Bolongongo",
+          "lat": -8.46448,
+          "lng": 15.2482,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-norte-caculo-cabaca",
+          "name": "Caculo Cabaça",
+          "lat": -8.80526,
+          "lng": 15.21872,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-norte-cambambe",
+          "name": "Cambambe",
+          "lat": -9.74269,
+          "lng": 14.48821,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-norte-cazengo",
+          "name": "Cazengo",
+          "lat": -9.29782,
+          "lng": 14.91162,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-norte-cerca",
+          "name": "Cêrca",
+          "lat": -9.05886,
+          "lng": 14.5688,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-norte-golungo-alto",
+          "name": "Golungo Alto",
+          "lat": -9.13333,
+          "lng": 14.76667,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-norte-lucala",
+          "name": "Lucala",
+          "lat": -9.27268,
+          "lng": 15.25206,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-norte-luinga",
+          "name": "Luinga",
+          "lat": -8.46753,
+          "lng": 15.60871,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-norte-massangano",
+          "name": "Massangano",
+          "lat": -9.6284,
+          "lng": 14.2575,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-norte-ngonguembo",
+          "name": "Ngonguembo",
+          "lat": -8.91023,
+          "lng": 14.7248,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-norte-quiculungo",
+          "name": "Quiculungo",
+          "lat": -8.51929,
+          "lng": 15.31155,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-norte-samba-caju",
+          "name": "Samba Cajú",
+          "lat": -8.76217,
+          "lng": 15.4078,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-norte-tango",
+          "name": "Tango",
+          "lat": -8.09419,
+          "lng": 15.6349,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-norte-terreiro",
+          "name": "Terreiro",
+          "lat": -8.43239,
+          "lng": 15.10648,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "cuanza-sul",
+      "name": "Cuanza-Sul",
+      "seat": "Sumbe",
+      "municipalities": [
+        {
+          "id": "cuanza-sul-amboiva",
+          "name": "Amboiva",
+          "lat": -11.52653,
+          "lng": 14.7374,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-boa-entrada",
+          "name": "Boa Entrada",
+          "lat": -10.86541,
+          "lng": 14.32964,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-calulo",
+          "name": "Calulo",
+          "lat": -10.00055,
+          "lng": 14.89519,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-cassongue",
+          "name": "Cassongue",
+          "lat": -11.85,
+          "lng": 15.05,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-conda",
+          "name": "Conda",
+          "lat": -11.10862,
+          "lng": 14.33621,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-conde",
+          "name": "Condé",
+          "lat": -10.84542,
+          "lng": 14.67635,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-ebo",
+          "name": "Ebo",
+          "lat": -11.05,
+          "lng": 14.71667,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-gabela",
+          "name": "Gabela",
+          "lat": -10.85147,
+          "lng": 14.37993,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-gangula",
+          "name": "Gangula",
+          "lat": -11.00531,
+          "lng": 13.91254,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-gungo",
+          "name": "Gungo",
+          "lat": -11.81667,
+          "lng": 14.15,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-lonhe",
+          "name": "Lonhe",
+          "lat": -10.82562,
+          "lng": 15.55151,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-munenga",
+          "name": "Munenga",
+          "lat": -10.02337,
+          "lng": 14.63706,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-mussende",
+          "name": "Mussende",
+          "lat": -10.5143,
+          "lng": 16.0199,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-pambangala",
+          "name": "Pambangala",
+          "lat": -11.707,
+          "lng": 15.2486,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-porto-amboim",
+          "name": "Porto Amboím",
+          "lat": -10.73251,
+          "lng": 13.76844,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-quenha",
+          "name": "Quenha",
+          "lat": -10.14586,
+          "lng": 15.45353,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-quibala",
+          "name": "Quibala",
+          "lat": -10.73366,
+          "lng": 14.97995,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-quilenda",
+          "name": "Quilenda",
+          "lat": -11.46667,
+          "lng": 14.13333,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-quirimbo",
+          "name": "Quirimbo",
+          "lat": -10.67373,
+          "lng": 14.25832,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-quissongo",
+          "name": "Quissongo",
+          "lat": -10.0425,
+          "lng": 15.07956,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-sanga",
+          "name": "Sanga",
+          "lat": -11.12869,
+          "lng": 15.42638,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-seles",
+          "name": "Seles",
+          "lat": -11.41237,
+          "lng": 14.30663,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-sumbe",
+          "name": "Sumbe",
+          "lat": -11.20605,
+          "lng": 13.84371,
+          "bairros": []
+        },
+        {
+          "id": "cuanza-sul-waku-kungo",
+          "name": "Waku Kungo",
+          "lat": -11.35669,
+          "lng": 15.11719,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "cubango",
+      "name": "Cubango",
+      "seat": "Menongue",
+      "municipalities": [
+        {
+          "id": "cubango-caiundo",
+          "name": "Caiundo",
+          "lat": -15.70008,
+          "lng": 17.45781,
+          "bairros": []
+        },
+        {
+          "id": "cubango-calai",
+          "name": "Calai",
+          "lat": -17.88896,
+          "lng": 19.7706,
+          "bairros": []
+        },
+        {
+          "id": "cubango-chinguanja",
+          "name": "Chinguanja",
+          "lat": -15.03013,
+          "lng": 16.93568,
+          "bairros": []
+        },
+        {
+          "id": "cubango-cuangar",
+          "name": "Cuangar",
+          "lat": -17.61055,
+          "lng": 18.62157,
+          "bairros": []
+        },
+        {
+          "id": "cubango-cuchi",
+          "name": "Cuchi",
+          "lat": -14.64978,
+          "lng": 16.89929,
+          "bairros": []
+        },
+        {
+          "id": "cubango-cutato",
+          "name": "Cutato",
+          "lat": -14.37334,
+          "lng": 16.49315,
+          "bairros": []
+        },
+        {
+          "id": "cubango-longa",
+          "name": "Longa",
+          "lat": -16.38995,
+          "lng": 18.98676,
+          "bairros": []
+        },
+        {
+          "id": "cubango-mavengue",
+          "name": "Mavengue",
+          "lat": -17.14034,
+          "lng": 19.61844,
+          "bairros": []
+        },
+        {
+          "id": "cubango-menongue",
+          "name": "Menongue",
+          "lat": -14.6585,
+          "lng": 17.69099,
+          "bairros": []
+        },
+        {
+          "id": "cubango-nancova",
+          "name": "Nancova",
+          "lat": -16.38995,
+          "lng": 18.98676,
+          "bairros": []
+        },
+        {
+          "id": "cubango-savate",
+          "name": "Savate",
+          "lat": -16.83338,
+          "lng": 17.96231,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "cunene",
+      "name": "Cunene",
+      "seat": "Cuanhama",
+      "municipalities": [
+        {
+          "id": "cunene-cafima",
+          "name": "Cafima",
+          "lat": -16.50988,
+          "lng": 16.39686,
+          "bairros": []
+        },
+        {
+          "id": "cunene-cahama",
+          "name": "Cahama",
+          "lat": -16.28556,
+          "lng": 14.30962,
+          "bairros": []
+        },
+        {
+          "id": "cunene-chiede",
+          "name": "Chiéde",
+          "lat": -17.17262,
+          "lng": 15.9938,
+          "bairros": []
+        },
+        {
+          "id": "cunene-chissuata",
+          "name": "Chissuata",
+          "lat": -15.34711,
+          "lng": 16.88137,
+          "bairros": []
+        },
+        {
+          "id": "cunene-chitado",
+          "name": "Chitado",
+          "lat": -17.31325,
+          "lng": 13.90509,
+          "bairros": []
+        },
+        {
+          "id": "cunene-cuanhama",
+          "name": "Cuanhama",
+          "lat": -17.070523,
+          "lng": 15.728011,
+          "bairros": []
+        },
+        {
+          "id": "cunene-curoca",
+          "name": "Curoca",
+          "lat": -16.65574,
+          "lng": 13.42341,
+          "bairros": []
+        },
+        {
+          "id": "cunene-cuvelai",
+          "name": "Cuvelai",
+          "lat": -15.66359,
+          "lng": 15.80314,
+          "bairros": []
+        },
+        {
+          "id": "cunene-humbe",
+          "name": "Humbe",
+          "lat": -16.6864,
+          "lng": 14.90317,
+          "bairros": []
+        },
+        {
+          "id": "cunene-mupa",
+          "name": "Mupa",
+          "lat": -16.17679,
+          "lng": 15.74622,
+          "bairros": []
+        },
+        {
+          "id": "cunene-namacunde",
+          "name": "Namacunde",
+          "lat": -17.30632,
+          "lng": 15.84505,
+          "bairros": []
+        },
+        {
+          "id": "cunene-naulila",
+          "name": "Naulila",
+          "lat": -17.20189,
+          "lng": 14.68076,
+          "bairros": []
+        },
+        {
+          "id": "cunene-nehone",
+          "name": "Nehone",
+          "lat": -16.63681,
+          "lng": 16.03045,
+          "bairros": []
+        },
+        {
+          "id": "cunene-ombadja",
+          "name": "Ombadja",
+          "lat": -16.743734,
+          "lng": 14.975827,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "huambo",
+      "name": "Huambo",
+      "seat": "Huambo",
+      "municipalities": [
+        {
+          "id": "huambo-alto-hama",
+          "name": "Alto Hama",
+          "lat": -12.23333,
+          "lng": 15.55,
+          "bairros": []
+        },
+        {
+          "id": "huambo-bailundo",
+          "name": "Bailundo",
+          "lat": -12.2,
+          "lng": 15.86667,
+          "bairros": []
+        },
+        {
+          "id": "huambo-bimbe",
+          "name": "Bimbe",
+          "lat": -11.81667,
+          "lng": 15.83333,
+          "bairros": []
+        },
+        {
+          "id": "huambo-caala",
+          "name": "Caála",
+          "lat": -12.8525,
+          "lng": 15.56056,
+          "bairros": []
+        },
+        {
+          "id": "huambo-cachiungo",
+          "name": "Cachiungo",
+          "lat": -12.56598,
+          "lng": 16.22589,
+          "bairros": []
+        },
+        {
+          "id": "huambo-chicala-choloanga",
+          "name": "Chicala Choloanga",
+          "lat": -12.63466,
+          "lng": 16.04693,
+          "bairros": []
+        },
+        {
+          "id": "huambo-chilata",
+          "name": "Chilata",
+          "lat": -13.26051,
+          "lng": 15.1556,
+          "bairros": []
+        },
+        {
+          "id": "huambo-chinjenje",
+          "name": "Chinjenje",
+          "lat": -12.82494,
+          "lng": 14.92823,
+          "bairros": []
+        },
+        {
+          "id": "huambo-cuima",
+          "name": "Cuima",
+          "lat": -13.24588,
+          "lng": 15.63664,
+          "bairros": []
+        },
+        {
+          "id": "huambo-ecunha",
+          "name": "Ecunha",
+          "lat": -12.67889,
+          "lng": 15.50556,
+          "bairros": []
+        },
+        {
+          "id": "huambo-galanga",
+          "name": "Galanga",
+          "lat": -12.06254,
+          "lng": 15.13819,
+          "bairros": []
+        },
+        {
+          "id": "huambo-huambo",
+          "name": "Huambo",
+          "lat": -12.77611,
+          "lng": 15.73917,
+          "bairros": [
+            "Cidade Alta",
+            "Cidade Baixa",
+            "Bairro Académico",
+            "Bairro de Fátima",
+            "Bairro Azul",
+            "Santo António",
+            "São João",
+            "São José",
+            "São Luís",
+            "Benfica",
+            "Chiva",
+            "Cacilhas",
+            "Bom Pastor",
+            "Camussamba",
+            "Capilongo Alto",
+            "Capilongo Baixo",
+            "Aeroporto",
+            "Kalundo",
+            "Lufefena",
+            "Calombringo",
+            "Kakelewa",
+            "Chivela",
+            "Canata",
+            "Bomba Alta",
+            "Bomba Baixa",
+            "Vila Graça",
+            "Salomão",
+            "Bairro Militar",
+            "Kalilongue",
+            "Samacau"
+          ]
+        },
+        {
+          "id": "huambo-londuimbali",
+          "name": "Londuimbali",
+          "lat": -12.23712,
+          "lng": 15.31697,
+          "bairros": []
+        },
+        {
+          "id": "huambo-longonjo",
+          "name": "Longonjo",
+          "lat": -12.90795,
+          "lng": 15.24845,
+          "bairros": []
+        },
+        {
+          "id": "huambo-mungo",
+          "name": "Mungo",
+          "lat": -11.83268,
+          "lng": 16.23613,
+          "bairros": []
+        },
+        {
+          "id": "huambo-sambo",
+          "name": "Sambo",
+          "lat": -13.05934,
+          "lng": 16.11992,
+          "bairros": []
+        },
+        {
+          "id": "huambo-ucuma",
+          "name": "Ucuma",
+          "lat": -12.96121,
+          "lng": 15.05958,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "huila",
+      "name": "Huíla",
+      "seat": "Lubango",
+      "municipalities": [
+        {
+          "id": "huila-caconda",
+          "name": "Caconda",
+          "lat": -13.73564,
+          "lng": 15.0618,
+          "bairros": []
+        },
+        {
+          "id": "huila-cacula",
+          "name": "Cacula",
+          "lat": -14.49556,
+          "lng": 14.11626,
+          "bairros": []
+        },
+        {
+          "id": "huila-caluquembe",
+          "name": "Caluquembe",
+          "lat": -13.86667,
+          "lng": 14.43333,
+          "bairros": []
+        },
+        {
+          "id": "huila-capelongo",
+          "name": "Capelongo",
+          "lat": -14.46571,
+          "lng": 16.29246,
+          "bairros": []
+        },
+        {
+          "id": "huila-capunda-cavilongo",
+          "name": "Capunda Cavilongo",
+          "lat": -14.96667,
+          "lng": 13.98333,
+          "bairros": []
+        },
+        {
+          "id": "huila-chibia",
+          "name": "Chibia",
+          "lat": -15.18315,
+          "lng": 13.69909,
+          "bairros": []
+        },
+        {
+          "id": "huila-chicomba",
+          "name": "Chicomba",
+          "lat": -14.13333,
+          "lng": 14.91667,
+          "bairros": []
+        },
+        {
+          "id": "huila-chicungo",
+          "name": "Chicungo",
+          "lat": -14.87709,
+          "lng": 14.19093,
+          "bairros": []
+        },
+        {
+          "id": "huila-chipindo",
+          "name": "Chipindo",
+          "lat": -13.81419,
+          "lng": 15.79041,
+          "bairros": []
+        },
+        {
+          "id": "huila-chituto",
+          "name": "Chituto",
+          "lat": -15.06667,
+          "lng": 13.43333,
+          "bairros": []
+        },
+        {
+          "id": "huila-cuvango",
+          "name": "Cuvango",
+          "lat": -14.46571,
+          "lng": 16.29246,
+          "bairros": []
+        },
+        {
+          "id": "huila-dongo",
+          "name": "Dongo",
+          "lat": -14.59525,
+          "lng": 15.71868,
+          "bairros": []
+        },
+        {
+          "id": "huila-galangue",
+          "name": "Galangue",
+          "lat": -13.79443,
+          "lng": 16.10631,
+          "bairros": []
+        },
+        {
+          "id": "huila-gambos",
+          "name": "Gambos",
+          "lat": -15.75313,
+          "lng": 14.07631,
+          "bairros": []
+        },
+        {
+          "id": "huila-hoque",
+          "name": "Hoque",
+          "lat": -15.26667,
+          "lng": 13.31667,
+          "bairros": []
+        },
+        {
+          "id": "huila-humpata",
+          "name": "Humpata",
+          "lat": -15.01036,
+          "lng": 13.37661,
+          "bairros": []
+        },
+        {
+          "id": "huila-jamba-mineira",
+          "name": "Jamba Mineira",
+          "lat": -14.68733,
+          "lng": 16.03419,
+          "bairros": []
+        },
+        {
+          "id": "huila-lubango",
+          "name": "Lubango",
+          "lat": -14.91717,
+          "lng": 13.4925,
+          "bairros": []
+        },
+        {
+          "id": "huila-matala",
+          "name": "Matala",
+          "lat": -14.73272,
+          "lng": 15.03479,
+          "bairros": []
+        },
+        {
+          "id": "huila-palanca",
+          "name": "Palanca",
+          "lat": -15.04422,
+          "lng": 13.45099,
+          "bairros": []
+        },
+        {
+          "id": "huila-quilengues",
+          "name": "Quilengues",
+          "lat": -14.07526,
+          "lng": 14.07642,
+          "bairros": []
+        },
+        {
+          "id": "huila-quipungo",
+          "name": "Quipungo",
+          "lat": -14.81909,
+          "lng": 14.53504,
+          "bairros": []
+        },
+        {
+          "id": "huila-viti-vivali",
+          "name": "Viti Vivali",
+          "lat": -14.43747,
+          "lng": 14.04122,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "icolo-e-bengo",
+      "name": "Icolo e Bengo",
+      "seat": "Catete",
+      "municipalities": [
+        {
+          "id": "icolo-e-bengo-bom-jesus",
+          "name": "Bom Jesus",
+          "lat": -9.16667,
+          "lng": 13.56667,
+          "bairros": []
+        },
+        {
+          "id": "icolo-e-bengo-cabiri",
+          "name": "Cabiri",
+          "lat": -8.92211,
+          "lng": 13.65878,
+          "bairros": []
+        },
+        {
+          "id": "icolo-e-bengo-cabo-ledo",
+          "name": "Cabo Ledo",
+          "lat": -9.65556,
+          "lng": 13.23917,
+          "bairros": []
+        },
+        {
+          "id": "icolo-e-bengo-calumbo",
+          "name": "Calumbo",
+          "lat": -9.14692,
+          "lng": 13.41936,
+          "bairros": []
+        },
+        {
+          "id": "icolo-e-bengo-catete",
+          "name": "Catete",
+          "lat": -9.10567,
+          "lng": 13.68816,
+          "bairros": []
+        },
+        {
+          "id": "icolo-e-bengo-quicama",
+          "name": "Quiçama",
+          "lat": -9.517931,
+          "lng": 13.957254,
+          "bairros": []
+        },
+        {
+          "id": "icolo-e-bengo-sequele",
+          "name": "Sequele",
+          "lat": -8.80686,
+          "lng": 13.45634,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "luanda",
+      "name": "Luanda",
+      "seat": "Ingombota",
+      "municipalities": [
+        {
+          "id": "luanda-belas",
+          "name": "Belas",
+          "lat": -8.93891,
+          "lng": 13.16114,
+          "bairros": [
+            "Benfica",
+            "Cabolombo",
+            "Barra do Cuanza",
+            "Ramiros",
+            "Quenguela",
+            "Morro dos Veados",
+            "Vila Verde",
+            "Kilamba"
+          ]
+        },
+        {
+          "id": "luanda-cacuaco",
+          "name": "Cacuaco",
+          "lat": -8.7798,
+          "lng": 13.37478,
+          "bairros": [
+            "Cacuaco",
+            "Kikolo",
+            "Mulenvos de Baixo",
+            "Sequele",
+            "Funda",
+            "Quicolo"
+          ]
+        },
+        {
+          "id": "luanda-camama",
+          "name": "Camama",
+          "lat": -8.93611,
+          "lng": 13.26518,
+          "bairros": [
+            "Camama"
+          ]
+        },
+        {
+          "id": "luanda-cazenga",
+          "name": "Cazenga",
+          "lat": -8.83796,
+          "lng": 13.28399,
+          "bairros": [
+            "Cuca",
+            "Cazenga",
+            "Kalawenda",
+            "Hoji-ya-Henda",
+            "Kima Kieza",
+            "Tala Hadi",
+            "11 de Novembro",
+            "Cazenga Popular",
+            "Distrito Industrial"
+          ]
+        },
+        {
+          "id": "luanda-hoji-ya-henda",
+          "name": "Hoji ya Henda",
+          "lat": -8.80523,
+          "lng": 13.2897,
+          "bairros": [
+            "Hoji-ya-Henda",
+            "11 de Novembro",
+            "Tala Hadi"
+          ]
+        },
+        {
+          "id": "luanda-ingombota",
+          "name": "Ingombota",
+          "lat": -8.81806,
+          "lng": 13.22889,
+          "bairros": [
+            "Ingombota",
+            "Maculusso",
+            "Kinaxixi",
+            "Coqueiros",
+            "Cruzeiro",
+            "Bairro Azul",
+            "Chicala",
+            "Ilha do Cabo",
+            "Patrice Lumumba",
+            "Praia do Bispo",
+            "Miramar",
+            "Cidade Alta",
+            "Kinanga"
+          ]
+        },
+        {
+          "id": "luanda-kilamba",
+          "name": "Kilamba",
+          "lat": -8.998527,
+          "lng": 13.266384,
+          "bairros": [
+            "Kilamba"
+          ]
+        },
+        {
+          "id": "luanda-kilamba-kiaxi",
+          "name": "Kilamba Kiaxi",
+          "lat": -8.882765,
+          "lng": 13.262843,
+          "bairros": [
+            "Golfe",
+            "Sapú",
+            "Palanca",
+            "Nova Vida",
+            "Vila Estoril"
+          ]
+        },
+        {
+          "id": "luanda-maianga",
+          "name": "Maianga",
+          "lat": -8.84693,
+          "lng": 13.23698,
+          "bairros": [
+            "Alvalade",
+            "Bairro Popular",
+            "Cassenda",
+            "Cassequel",
+            "Mártires do Kifangondo",
+            "Prenda",
+            "Rocha Pinto",
+            "Bairro da Madeira",
+            "Bairro Militar",
+            "Calemba",
+            "Catambor",
+            "Gamek",
+            "Morro da Luz",
+            "Sagrada Esperança",
+            "São Rodrigo",
+            "Serpa Pinto",
+            "Terra Vermelha"
+          ]
+        },
+        {
+          "id": "luanda-mulenvos",
+          "name": "Mulenvos",
+          "lat": -8.86695,
+          "lng": 13.3344,
+          "bairros": [
+            "Mulenvos",
+            "Mulenvos de Baixo"
+          ]
+        },
+        {
+          "id": "luanda-mussulo",
+          "name": "Mussulo",
+          "lat": -8.94474,
+          "lng": 13.07529,
+          "bairros": [
+            "Mussulo"
+          ]
+        },
+        {
+          "id": "luanda-rangel",
+          "name": "Rangel",
+          "lat": -8.82644,
+          "lng": 13.26285,
+          "bairros": [
+            "Terra Nova",
+            "Precol",
+            "Combatentes",
+            "Valódia",
+            "Vila Alice",
+            "Indígena",
+            "Zangado",
+            "Nelito Soares",
+            "Saiotes",
+            "Comissão do Rangel",
+            "CTT",
+            "Margal"
+          ]
+        },
+        {
+          "id": "luanda-samba",
+          "name": "Samba",
+          "lat": -8.838791,
+          "lng": 13.212125,
+          "bairros": [
+            "Samba"
+          ]
+        },
+        {
+          "id": "luanda-sambizanga",
+          "name": "Sambizanga",
+          "lat": -8.78883,
+          "lng": 13.27506,
+          "bairros": [
+            "Sambizanga",
+            "Ngola Kiluanje",
+            "Neves Bendinha"
+          ]
+        },
+        {
+          "id": "luanda-talatona",
+          "name": "Talatona",
+          "lat": -8.91783,
+          "lng": 13.18562,
+          "bairros": [
+            "Talatona",
+            "Benfica",
+            "Futungo de Belas",
+            "Lar do Patriota",
+            "Camama",
+            "Cidade Universitária"
+          ]
+        },
+        {
+          "id": "luanda-viana",
+          "name": "Viana",
+          "lat": -8.90553,
+          "lng": 13.37499,
+          "bairros": [
+            "Viana",
+            "Estalagem",
+            "Kikuxi",
+            "Baía",
+            "Zango",
+            "Vila Flôr",
+            "Grafanil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lunda-norte",
+      "name": "Lunda-Norte",
+      "seat": "Dundo",
+      "municipalities": [
+        {
+          "id": "lunda-norte-cafunfo",
+          "name": "Cafunfo",
+          "lat": -8.7672,
+          "lng": 17.99572,
+          "bairros": []
+        },
+        {
+          "id": "lunda-norte-camaxilo",
+          "name": "Camaxilo",
+          "lat": -8.4223,
+          "lng": 18.63557,
+          "bairros": []
+        },
+        {
+          "id": "lunda-norte-cambulo",
+          "name": "Cambulo",
+          "lat": -7.74326,
+          "lng": 21.2554,
+          "bairros": []
+        },
+        {
+          "id": "lunda-norte-canzar",
+          "name": "Canzar",
+          "lat": -7.62345,
+          "lng": 21.56274,
+          "bairros": []
+        },
+        {
+          "id": "lunda-norte-capenda-camulemba",
+          "name": "Capenda Camulemba",
+          "lat": -9.41818,
+          "lng": 18.43533,
+          "bairros": []
+        },
+        {
+          "id": "lunda-norte-cassanje-calucala",
+          "name": "Cassanje Calucala",
+          "lat": -8.91079,
+          "lng": 17.64378,
+          "bairros": []
+        },
+        {
+          "id": "lunda-norte-caungula",
+          "name": "Caungula",
+          "lat": -7.46667,
+          "lng": 20.31667,
+          "bairros": []
+        },
+        {
+          "id": "lunda-norte-chitato",
+          "name": "Chitato",
+          "lat": -7.3,
+          "lng": 20.73333,
+          "bairros": []
+        },
+        {
+          "id": "lunda-norte-cuango",
+          "name": "Cuango",
+          "lat": -9.14583,
+          "lng": 18.04453,
+          "bairros": []
+        },
+        {
+          "id": "lunda-norte-cuilo",
+          "name": "Cuilo",
+          "lat": -8.23619,
+          "lng": 19.52566,
+          "bairros": []
+        },
+        {
+          "id": "lunda-norte-dundo",
+          "name": "Dundo",
+          "lat": -7.36643,
+          "lng": 20.81557,
+          "bairros": []
+        },
+        {
+          "id": "lunda-norte-lovua",
+          "name": "Lóvua",
+          "lat": -7.34225,
+          "lng": 20.17227,
+          "bairros": []
+        },
+        {
+          "id": "lunda-norte-luangue",
+          "name": "Luangue",
+          "lat": -9.53973,
+          "lng": 19.61014,
+          "bairros": []
+        },
+        {
+          "id": "lunda-norte-lubalo",
+          "name": "Lubalo",
+          "lat": -9.15445,
+          "lng": 19.28136,
+          "bairros": []
+        },
+        {
+          "id": "lunda-norte-lucapa",
+          "name": "Lucapa",
+          "lat": -8.41915,
+          "lng": 20.74466,
+          "bairros": []
+        },
+        {
+          "id": "lunda-norte-luremo",
+          "name": "Luremo",
+          "lat": -8.51504,
+          "lng": 17.82743,
+          "bairros": []
+        },
+        {
+          "id": "lunda-norte-mussungue",
+          "name": "Mussungue",
+          "lat": -7.41428,
+          "lng": 20.79124,
+          "bairros": []
+        },
+        {
+          "id": "lunda-norte-xa-cassau",
+          "name": "Xá Cassau",
+          "lat": -8.93104,
+          "lng": 20.29171,
+          "bairros": []
+        },
+        {
+          "id": "lunda-norte-xa-muteba",
+          "name": "Xá Muteba",
+          "lat": -9.52337,
+          "lng": 17.80839,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "lunda-sul",
+      "name": "Lunda-Sul",
+      "seat": "Saurimo",
+      "municipalities": [
+        {
+          "id": "lunda-sul-alto-chicapa",
+          "name": "Alto Chicapa",
+          "lat": -10.93164,
+          "lng": 19.15132,
+          "bairros": []
+        },
+        {
+          "id": "lunda-sul-cacolo",
+          "name": "Cacolo",
+          "lat": -10.14503,
+          "lng": 19.26598,
+          "bairros": []
+        },
+        {
+          "id": "lunda-sul-cassai-sul",
+          "name": "Cassai-Sul",
+          "lat": -10.58891,
+          "lng": 21.96974,
+          "bairros": []
+        },
+        {
+          "id": "lunda-sul-cassengo",
+          "name": "Cassengo",
+          "lat": -9.68199,
+          "lng": 20.40373,
+          "bairros": []
+        },
+        {
+          "id": "lunda-sul-cazage",
+          "name": "Cazage",
+          "lat": -11.06715,
+          "lng": 20.70148,
+          "bairros": []
+        },
+        {
+          "id": "lunda-sul-chiluage",
+          "name": "Chiluage",
+          "lat": -9.51944,
+          "lng": 21.79553,
+          "bairros": []
+        },
+        {
+          "id": "lunda-sul-dala",
+          "name": "Dala",
+          "lat": -11.03333,
+          "lng": 20.2,
+          "bairros": []
+        },
+        {
+          "id": "lunda-sul-luma-cassai",
+          "name": "Luma Cassai",
+          "lat": -11.23196,
+          "lng": 19.78053,
+          "bairros": []
+        },
+        {
+          "id": "lunda-sul-muangueji",
+          "name": "Muangueji",
+          "lat": -9.60581,
+          "lng": 20.41618,
+          "bairros": []
+        },
+        {
+          "id": "lunda-sul-muconda",
+          "name": "Muconda",
+          "lat": -10.59236,
+          "lng": 21.31805,
+          "bairros": []
+        },
+        {
+          "id": "lunda-sul-muriege",
+          "name": "Muriege",
+          "lat": -9.90719,
+          "lng": 21.21463,
+          "bairros": []
+        },
+        {
+          "id": "lunda-sul-saurimo",
+          "name": "Saurimo",
+          "lat": -9.66078,
+          "lng": 20.39155,
+          "bairros": []
+        },
+        {
+          "id": "lunda-sul-sombo",
+          "name": "Sombo",
+          "lat": -8.74482,
+          "lng": 20.98344,
+          "bairros": []
+        },
+        {
+          "id": "lunda-sul-xassengue",
+          "name": "Xassengue",
+          "lat": -10.45923,
+          "lng": 18.53331,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "malanje",
+      "name": "Malanje",
+      "seat": "Malanje",
+      "municipalities": [
+        {
+          "id": "malanje-caculama",
+          "name": "Caculama",
+          "lat": -9.48333,
+          "lng": 16.85,
+          "bairros": []
+        },
+        {
+          "id": "malanje-cacuso",
+          "name": "Cacuso",
+          "lat": -9.42102,
+          "lng": 15.74668,
+          "bairros": []
+        },
+        {
+          "id": "malanje-cahombo",
+          "name": "Cahombo",
+          "lat": -9.15924,
+          "lng": 15.67911,
+          "bairros": []
+        },
+        {
+          "id": "malanje-calandula",
+          "name": "Calandula",
+          "lat": -9.08981,
+          "lng": 15.95382,
+          "bairros": []
+        },
+        {
+          "id": "malanje-cambo-suinginge",
+          "name": "Cambo Suinginge",
+          "lat": -8.81189,
+          "lng": 16.78557,
+          "bairros": []
+        },
+        {
+          "id": "malanje-cambundi-catembo",
+          "name": "Cambundi Catembo",
+          "lat": -10.07531,
+          "lng": 17.55058,
+          "bairros": []
+        },
+        {
+          "id": "malanje-cangandala",
+          "name": "Cangandala",
+          "lat": -9.78333,
+          "lng": 16.43333,
+          "bairros": []
+        },
+        {
+          "id": "malanje-capunda",
+          "name": "Capunda",
+          "lat": -10.67751,
+          "lng": 17.36834,
+          "bairros": []
+        },
+        {
+          "id": "malanje-cateco-cangola",
+          "name": "Cateco Cangola",
+          "lat": -8.45986,
+          "lng": 15.82614,
+          "bairros": []
+        },
+        {
+          "id": "malanje-cuale",
+          "name": "Cuale",
+          "lat": -8.3542,
+          "lng": 16.15998,
+          "bairros": []
+        },
+        {
+          "id": "malanje-kiwaba-nzoji",
+          "name": "Kiwaba Nzoji",
+          "lat": -8.94592,
+          "lng": 16.50846,
+          "bairros": []
+        },
+        {
+          "id": "malanje-kunda-dya-baze",
+          "name": "Kunda dya Baze",
+          "lat": -8.90769,
+          "lng": 17.05339,
+          "bairros": []
+        },
+        {
+          "id": "malanje-luquembo",
+          "name": "Luquembo",
+          "lat": -10.73912,
+          "lng": 17.71766,
+          "bairros": []
+        },
+        {
+          "id": "malanje-malanje",
+          "name": "Malanje",
+          "lat": -9.54015,
+          "lng": 16.34096,
+          "bairros": []
+        },
+        {
+          "id": "malanje-marimba",
+          "name": "Marimba",
+          "lat": -8.18202,
+          "lng": 17.48349,
+          "bairros": []
+        },
+        {
+          "id": "malanje-massango",
+          "name": "Massango",
+          "lat": -9.16667,
+          "lng": 15.91667,
+          "bairros": []
+        },
+        {
+          "id": "malanje-mbanji-ya-ngola",
+          "name": "Mbanji ya Ngola",
+          "lat": -8.4381,
+          "lng": 16.66977,
+          "bairros": []
+        },
+        {
+          "id": "malanje-milando",
+          "name": "Milando",
+          "lat": -8.81503,
+          "lng": 17.55458,
+          "bairros": []
+        },
+        {
+          "id": "malanje-muquixe",
+          "name": "Muquixe",
+          "lat": -9.5,
+          "lng": 16.65,
+          "bairros": []
+        },
+        {
+          "id": "malanje-ngola-luiji",
+          "name": "Ngola Luiji",
+          "lat": -9.22458,
+          "lng": 16.34904,
+          "bairros": []
+        },
+        {
+          "id": "malanje-pungu-a-ndongo",
+          "name": "Pungu a Ndongo",
+          "lat": -9.669429,
+          "lng": 15.589182,
+          "bairros": []
+        },
+        {
+          "id": "malanje-quela",
+          "name": "Quela",
+          "lat": -9.2625,
+          "lng": 17.07148,
+          "bairros": []
+        },
+        {
+          "id": "malanje-quessua",
+          "name": "Quêssua",
+          "lat": -9.47115,
+          "lng": 16.29262,
+          "bairros": []
+        },
+        {
+          "id": "malanje-quihuhu",
+          "name": "Quihuhu",
+          "lat": -7.75371,
+          "lng": 16.59221,
+          "bairros": []
+        },
+        {
+          "id": "malanje-quirima",
+          "name": "Quirima",
+          "lat": -10.89535,
+          "lng": 18.08381,
+          "bairros": []
+        },
+        {
+          "id": "malanje-quitapa",
+          "name": "Quitapa",
+          "lat": -10.195296,
+          "lng": 18.215022,
+          "bairros": []
+        },
+        {
+          "id": "malanje-xandel",
+          "name": "Xandel",
+          "lat": -9.3864,
+          "lng": 17.19425,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "moxico",
+      "name": "Moxico",
+      "seat": "Luena",
+      "municipalities": [
+        {
+          "id": "moxico-alto-cuito",
+          "name": "Alto Cuito",
+          "lat": -13.43333,
+          "lng": 18.86667,
+          "bairros": []
+        },
+        {
+          "id": "moxico-camanongue",
+          "name": "Camanongue",
+          "lat": -11.4361,
+          "lng": 20.16459,
+          "bairros": []
+        },
+        {
+          "id": "moxico-cangamba",
+          "name": "Cangamba",
+          "lat": -13.69775,
+          "lng": 19.85962,
+          "bairros": []
+        },
+        {
+          "id": "moxico-cangumbe",
+          "name": "Cangumbe",
+          "lat": -11.95662,
+          "lng": 19.20339,
+          "bairros": []
+        },
+        {
+          "id": "moxico-chiume",
+          "name": "Chiúme",
+          "lat": -15.13562,
+          "lng": 21.17598,
+          "bairros": []
+        },
+        {
+          "id": "moxico-leua",
+          "name": "Léua",
+          "lat": -11.65753,
+          "lng": 20.44772,
+          "bairros": []
+        },
+        {
+          "id": "moxico-lucusse",
+          "name": "Lucusse",
+          "lat": -12.52457,
+          "lng": 20.81903,
+          "bairros": []
+        },
+        {
+          "id": "moxico-luena",
+          "name": "Luena",
+          "lat": -11.78333,
+          "lng": 19.91667,
+          "bairros": []
+        },
+        {
+          "id": "moxico-lumbala-nguimbo",
+          "name": "Lumbala Nguimbo",
+          "lat": -14.13295,
+          "lng": 21.38269,
+          "bairros": []
+        },
+        {
+          "id": "moxico-lutembo",
+          "name": "Lutembo",
+          "lat": -13.48665,
+          "lng": 21.37474,
+          "bairros": []
+        },
+        {
+          "id": "moxico-lutuai",
+          "name": "Lutuai",
+          "lat": -12.65836,
+          "lng": 20.12994,
+          "bairros": []
+        },
+        {
+          "id": "moxico-ninda",
+          "name": "Ninda",
+          "lat": -14.80669,
+          "lng": 21.38364,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "moxico-leste",
+      "name": "Moxico Leste",
+      "seat": "Cazombo",
+      "municipalities": [
+        {
+          "id": "moxico-leste-caianda",
+          "name": "Caianda",
+          "lat": -11.00625,
+          "lng": 23.53118,
+          "bairros": []
+        },
+        {
+          "id": "moxico-leste-cameia",
+          "name": "Cameia",
+          "lat": -11.69055,
+          "lng": 20.83922,
+          "bairros": []
+        },
+        {
+          "id": "moxico-leste-cazombo",
+          "name": "Cazombo",
+          "lat": -11.89914,
+          "lng": 22.90216,
+          "bairros": []
+        },
+        {
+          "id": "moxico-leste-lago-dilolo",
+          "name": "Lago Dilolo",
+          "lat": -11.50438,
+          "lng": 22.01459,
+          "bairros": []
+        },
+        {
+          "id": "moxico-leste-lovua-do-zambeze",
+          "name": "Lóvua do Zambeze",
+          "lat": -11.55572,
+          "lng": 23.54642,
+          "bairros": []
+        },
+        {
+          "id": "moxico-leste-luacano",
+          "name": "Luacano",
+          "lat": -11.21762,
+          "lng": 21.64531,
+          "bairros": []
+        },
+        {
+          "id": "moxico-leste-luau",
+          "name": "Luau",
+          "lat": -10.70727,
+          "lng": 22.22466,
+          "bairros": []
+        },
+        {
+          "id": "moxico-leste-macondo",
+          "name": "Macondo",
+          "lat": -12.58302,
+          "lng": 23.75759,
+          "bairros": []
+        },
+        {
+          "id": "moxico-leste-nana-candundo",
+          "name": "Nana Candundo",
+          "lat": -11.5158,
+          "lng": 23.01579,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "namibe",
+      "name": "Namibe",
+      "seat": "Moçâmedes",
+      "municipalities": [
+        {
+          "id": "namibe-bibala",
+          "name": "Bibala",
+          "lat": -14.7665,
+          "lng": 13.34912,
+          "bairros": []
+        },
+        {
+          "id": "namibe-cacimbas",
+          "name": "Cacimbas",
+          "lat": -14.06983,
+          "lng": 13.59039,
+          "bairros": []
+        },
+        {
+          "id": "namibe-camucuio",
+          "name": "Camucuio",
+          "lat": -14.11382,
+          "lng": 13.24061,
+          "bairros": []
+        },
+        {
+          "id": "namibe-iona",
+          "name": "Iona",
+          "lat": -16.88318,
+          "lng": 12.57034,
+          "bairros": []
+        },
+        {
+          "id": "namibe-lucira",
+          "name": "Lucira",
+          "lat": -13.8655,
+          "lng": 12.52481,
+          "bairros": []
+        },
+        {
+          "id": "namibe-mocamedes",
+          "name": "Moçâmedes",
+          "lat": -15.19611,
+          "lng": 12.15222,
+          "bairros": []
+        },
+        {
+          "id": "namibe-sacomar",
+          "name": "Sacomar",
+          "lat": -15.12051,
+          "lng": 12.14925,
+          "bairros": []
+        },
+        {
+          "id": "namibe-tombwa",
+          "name": "Tômbwa",
+          "lat": -15.80394,
+          "lng": 11.84485,
+          "bairros": []
+        },
+        {
+          "id": "namibe-virei",
+          "name": "Virei",
+          "lat": -15.727,
+          "lng": 12.94961,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "uige",
+      "name": "Uíge",
+      "seat": "Uíge",
+      "municipalities": [
+        {
+          "id": "uige-alto-zaza",
+          "name": "Alto Zaza",
+          "lat": -6.61667,
+          "lng": 16.93333,
+          "bairros": []
+        },
+        {
+          "id": "uige-ambuila",
+          "name": "Ambuíla",
+          "lat": -7.85,
+          "lng": 14.98333,
+          "bairros": []
+        },
+        {
+          "id": "uige-bembe",
+          "name": "Bembe",
+          "lat": -7.02893,
+          "lng": 14.30681,
+          "bairros": []
+        },
+        {
+          "id": "uige-bungo",
+          "name": "Bungo",
+          "lat": -8.3,
+          "lng": 14.8,
+          "bairros": []
+        },
+        {
+          "id": "uige-cangola",
+          "name": "Cangola",
+          "lat": -7.97387,
+          "lng": 15.85174,
+          "bairros": []
+        },
+        {
+          "id": "uige-damba",
+          "name": "Damba",
+          "lat": -6.67868,
+          "lng": 15.13128,
+          "bairros": []
+        },
+        {
+          "id": "uige-dange-quitexe",
+          "name": "Dange Quitexe",
+          "lat": -7.941628,
+          "lng": 15.041575,
+          "bairros": []
+        },
+        {
+          "id": "uige-lucunga",
+          "name": "Lucunga",
+          "lat": -7.56667,
+          "lng": 15.28333,
+          "bairros": []
+        },
+        {
+          "id": "uige-maquela-do-zombo",
+          "name": "Maquela do Zombo",
+          "lat": -6.05716,
+          "lng": 15.10971,
+          "bairros": []
+        },
+        {
+          "id": "uige-massau",
+          "name": "Massau",
+          "lat": -7.23056,
+          "lng": 16.92077,
+          "bairros": []
+        },
+        {
+          "id": "uige-milunga",
+          "name": "Milunga",
+          "lat": -6.92489,
+          "lng": 16.34934,
+          "bairros": []
+        },
+        {
+          "id": "uige-mucaba",
+          "name": "Mucaba",
+          "lat": -7.26171,
+          "lng": 15.07825,
+          "bairros": []
+        },
+        {
+          "id": "uige-negage",
+          "name": "Negage",
+          "lat": -7.75938,
+          "lng": 15.2722,
+          "bairros": []
+        },
+        {
+          "id": "uige-nova-esperanca",
+          "name": "Nova Esperança",
+          "lat": -6.73303,
+          "lng": 15.88822,
+          "bairros": []
+        },
+        {
+          "id": "uige-nsosso",
+          "name": "Nsosso",
+          "lat": -6.89832,
+          "lng": 15.31704,
+          "bairros": []
+        },
+        {
+          "id": "uige-puri",
+          "name": "Puri",
+          "lat": -7.69468,
+          "lng": 15.65416,
+          "bairros": []
+        },
+        {
+          "id": "uige-quimbele",
+          "name": "Quimbele",
+          "lat": -6.52334,
+          "lng": 16.21625,
+          "bairros": []
+        },
+        {
+          "id": "uige-quipedro",
+          "name": "Quipedro",
+          "lat": -7.89165,
+          "lng": 14.50907,
+          "bairros": []
+        },
+        {
+          "id": "uige-sacandica",
+          "name": "Sacandica",
+          "lat": -5.97785,
+          "lng": 15.9571,
+          "bairros": []
+        },
+        {
+          "id": "uige-sanza-pombo",
+          "name": "Sanza Pombo",
+          "lat": -7.31473,
+          "lng": 16.0024,
+          "bairros": []
+        },
+        {
+          "id": "uige-songo",
+          "name": "Songo",
+          "lat": -7.35207,
+          "lng": 14.84629,
+          "bairros": []
+        },
+        {
+          "id": "uige-uige",
+          "name": "Uíge",
+          "lat": -7.60874,
+          "lng": 15.06131,
+          "bairros": []
+        },
+        {
+          "id": "uige-vista-alegre",
+          "name": "Vista Alegre",
+          "lat": -8.28894,
+          "lng": 14.80444,
+          "bairros": []
+        }
+      ]
+    },
+    {
+      "id": "zaire",
+      "name": "Zaire",
+      "seat": "Mbanza Kongo",
+      "municipalities": [
+        {
+          "id": "zaire-cuimba",
+          "name": "Cuimba",
+          "lat": -6.12085,
+          "lng": 14.62086,
+          "bairros": []
+        },
+        {
+          "id": "zaire-lufico",
+          "name": "Lufico",
+          "lat": -6.37092,
+          "lng": 13.50602,
+          "bairros": []
+        },
+        {
+          "id": "zaire-luvo",
+          "name": "Luvo",
+          "lat": -5.84925,
+          "lng": 14.08419,
+          "bairros": []
+        },
+        {
+          "id": "zaire-mbanza-kongo",
+          "name": "Mbanza Kongo",
+          "lat": -6.26667,
+          "lng": 14.23833,
+          "bairros": []
+        },
+        {
+          "id": "zaire-noqui",
+          "name": "Nóqui",
+          "lat": -5.87503,
+          "lng": 13.4322,
+          "bairros": []
+        },
+        {
+          "id": "zaire-nzeto",
+          "name": "Nzeto",
+          "lat": -7.228,
+          "lng": 12.86956,
+          "bairros": []
+        },
+        {
+          "id": "zaire-quelo",
+          "name": "Quêlo",
+          "lat": -6.44463,
+          "lng": 12.7411,
+          "bairros": []
+        },
+        {
+          "id": "zaire-quindeje",
+          "name": "Quindeje",
+          "lat": -7.15648,
+          "lng": 13.63689,
+          "bairros": []
+        },
+        {
+          "id": "zaire-serra-de-canda",
+          "name": "Serra de Canda",
+          "lat": -6.29888,
+          "lng": 14.78761,
+          "bairros": []
+        },
+        {
+          "id": "zaire-soyo",
+          "name": "Soyo",
+          "lat": -6.1349,
+          "lng": 12.36894,
+          "bairros": []
+        },
+        {
+          "id": "zaire-tomboco",
+          "name": "Tomboco",
+          "lat": -6.80517,
+          "lng": 13.33017,
+          "bairros": []
+        }
+      ]
+    }
+  ]
+}

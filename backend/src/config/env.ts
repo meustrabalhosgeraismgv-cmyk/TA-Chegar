@@ -1,0 +1,29 @@
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+if (!process.env.JWT_SECRET) {
+  console.warn('[env] JWT_SECRET não definido. A usar valor de desenvolvimento.');
+}
+
+export const env = {
+  nodeEnv: process.env.NODE_ENV || 'development',
+  isProduction: process.env.NODE_ENV === 'production',
+  port: Number(process.env.PORT || 4100),
+  jwtSecret: process.env.JWT_SECRET || 'tachegar-express-development-secret',
+  jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
+  adminName: process.env.ADMIN_NAME || 'Gestor de Operações',
+  adminEmail: process.env.ADMIN_EMAIL || 'admin@tachegarexpress.ao',
+  adminPassword: process.env.ADMIN_PASSWORD || 'tce-admin-2026',
+  demoClientEmail: process.env.DEMO_CLIENT_EMAIL || 'cliente@demo.ao',
+  demoClientPassword: process.env.DEMO_CLIENT_PASSWORD || 'cliente123',
+  courierEmail: process.env.COURIER_EMAIL || 'estafeta@tachegarexpress.ao',
+  courierPassword: process.env.COURIER_PASSWORD || 'estafeta123',
+  clientOrigins: (
+    process.env.CLIENT_ORIGIN ||
+    'http://localhost:5173,http://localhost:4173,http://localhost:5174,http://localhost:4174'
+  )
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+};
