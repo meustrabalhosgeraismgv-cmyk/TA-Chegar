@@ -2,9 +2,13 @@
 
 Sistema web da **Tá Chegar Express** – Logística e Distribuição, Lda.: website institucional, rastreio de encomendas em tempo real, área do cliente, painel de operações e aplicação do estafeta.
 
+**Em produção:**
+- Website: https://ta-chegar-express.netlify.app
+- API: https://ta-chegar-api.onrender.com (health check: `/api/health`)
+
 ## Tecnologias
 
-- **Backend:** Node.js, Express, TypeScript, Zod, JWT, bcrypt, base de dados JSON local
+- **Backend:** Node.js, Express, TypeScript, Zod, JWT, bcrypt, MongoDB Atlas em produção (JSON local em desenvolvimento)
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS, Leaflet / React Leaflet
 
 ## Estrutura
@@ -25,7 +29,7 @@ npm run build
 npm start
 ```
 
-A API fica disponível em `http://127.0.0.1:4100` e cria a base de dados `backend/data/db.json` automaticamente na primeira execução.
+A API fica disponível em `http://127.0.0.1:4100`. Sem `MONGODB_URI`, usa a base local `backend/data/db.json`; com `MONGODB_URI` definido, usa MongoDB Atlas (base configurável por `MONGODB_DB`, por omissão `tachegar_express`).
 
 Para desenvolvimento:
 
@@ -33,7 +37,7 @@ Para desenvolvimento:
 npm run dev
 ```
 
-Variáveis de ambiente disponíveis em `backend/.env.example`.
+Variáveis de ambiente disponíveis em `backend/.env.example`. Em produção (`NODE_ENV=production`) são obrigatórios `JWT_SECRET` e `MONGODB_URI`.
 
 ### Frontend
 
@@ -43,10 +47,10 @@ npm install
 npm run dev
 ```
 
-Build de produção:
+Build de produção (indicar a URL da API):
 
 ```bash
-npm run build
+VITE_API_URL=https://ta-chegar-api.onrender.com npm run build
 ```
 
-O backend serve automaticamente o build estático de `frontend/dist`.
+O backend local serve automaticamente o build estático de `frontend/dist`; em produção o frontend é publicado na Netlify com redirect SPA.

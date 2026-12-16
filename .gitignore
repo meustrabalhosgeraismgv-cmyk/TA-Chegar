@@ -7,5 +7,6 @@ dist/
 *.pid
 *.tsbuildinfo
 backend/data/db.json
+.netlify/
 .DS_Store
 Thumbs.db
