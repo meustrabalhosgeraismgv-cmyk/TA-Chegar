@@ -6,6 +6,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import { env } from './config/env';
 import { seedInitialData } from './seed';
+import { closeStore, initStore } from './store';
 import authRoutes from './routes/authRoutes';
 import publicRoutes from './routes/publicRoutes';
 import clientRoutes from './routes/clientRoutes';
@@ -61,15 +62,41 @@ if (existsSync(clientDist)) {
 app.use(notFound);
 app.use(errorHandler);
 
-seedInitialData();
+const start = async () => {
+  await initStore();
+  await seedInitialData();
 
-app.listen(env.port, () => {
-  console.log(`[api] Tá Chegar Express API em http://localhost:${env.port}`);
-  console.log(`[api] Base de dados: ${path.resolve(__dirname, '../data/db.json')}`);
-  console.log('[api] Contas de demonstração:');
-  console.log(`      admin    -> ${env.adminEmail} / ${env.adminPassword}`);
-  console.log(`      cliente  -> ${env.demoClientEmail} / ${env.demoClientPassword}`);
-  console.log(`      estafeta -> ${env.courierEmail} / ${env.courierPassword}`);
+  const server = app.listen(env.port, () => {
+    console.log(`[api] Tá Chegar Express API em http://localhost:${env.port}`);
+    console.log(
+      `[api] Base de dados: ${
+        env.mongoUri ? `MongoDB (${env.mongoDbName})` : path.resolve(__dirname, '../data/db.json')
+      }`
+    );
+    console.log('[api] Contas de demonstração:');
+    console.log(`      admin    -> ${env.adminEmail} / ${env.adminPassword}`);
+    console.log(`      cliente  -> ${env.demoClientEmail} / ${env.demoClientPassword}`);
+    console.log(`      estafeta -> ${env.courierEmail} / ${env.courierPassword}`);
+  });
+
+  const shutdown = async (signal: string) => {
+    console.log(`[api] ${signal} recebido. A encerrar...`);
+    server.close();
+    try {
+      await closeStore();
+    } catch (error) {
+      console.error('[api] Falha ao gravar estado antes de encerrar.', error);
+    }
+    process.exit(0);
+  };
+
+  process.once('SIGTERM', () => void shutdown('SIGTERM'));
+  process.once('SIGINT', () => void shutdown('SIGINT'));
+};
+
+start().catch((error) => {
+  console.error('[api] Falha ao iniciar o servidor.', error);
+  process.exit(1);
 });
 
 export default app;

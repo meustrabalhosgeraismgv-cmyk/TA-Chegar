@@ -561,7 +561,7 @@ const seedManifestAndAddresses = (demo: User) => {
   ];
 };
 
-export const seedInitialData = () => {
+export const seedInitialData = async () => {
   if (!db.settings) {
     db.settings = {
       brandName: 'Tá Chegar Express',
@@ -590,6 +590,6 @@ export const seedInitialData = () => {
     console.log('[seed] Base de conhecimento do assistente criada.');
   }
 
-  saveNow();
+  await saveNow();
 };
 

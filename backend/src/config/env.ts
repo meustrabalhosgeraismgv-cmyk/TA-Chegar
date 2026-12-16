@@ -3,6 +3,9 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 if (!process.env.JWT_SECRET) {
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('JWT_SECRET tem de estar definido em produção.');
+  }
   console.warn('[env] JWT_SECRET não definido. A usar valor de desenvolvimento.');
 }
 
@@ -10,6 +13,8 @@ export const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   isProduction: process.env.NODE_ENV === 'production',
   port: Number(process.env.PORT || 4100),
+  mongoUri: process.env.MONGODB_URI?.trim() || '',
+  mongoDbName: process.env.MONGODB_DB?.trim() || 'tachegar_express',
   jwtSecret: process.env.JWT_SECRET || 'tachegar-express-development-secret',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   adminName: process.env.ADMIN_NAME || 'Gestor de Operações',
