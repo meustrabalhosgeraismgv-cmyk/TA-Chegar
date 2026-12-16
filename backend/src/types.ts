@@ -1,6 +1,6 @@
-export type Role = 'client' | 'agent' | 'admin';
+export type Role = 'client' | 'agent' | 'operator' | 'admin';
 export type AccountType = 'particular' | 'droplink' | 'empresa';
-export type RouteKey = 'urbano_a' | 'urbano_b' | 'urbano_c' | 'doc_hl' | 'enc_hl';
+export type RouteKey = string;
 export type WeightKey = 'small' | 'med' | 'large' | 'heavy';
 export type Priority = 'normal' | 'urgent';
 export type PaymentMethod =
@@ -73,6 +73,19 @@ export interface LiveLocation extends GeoPoint {
   at: string;
   source: 'seed' | 'assignment' | 'courier';
   courierName?: string;
+}
+
+export interface RouteDefinition {
+  id: string;
+  label: string;
+  short: string;
+  basePrice: number;
+  originProvince?: string;
+  destinationProvince?: string;
+  weightPrices?: Partial<Record<'small' | 'med' | 'large', number>>;
+  active: boolean;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface Shipment {
@@ -188,5 +201,6 @@ export interface DB {
   addresses: Address[];
   knowledge: AssistantKnowledge[];
   checklists: ShiftChecklist[];
+  routes: RouteDefinition[];
   settings: Settings;
 }

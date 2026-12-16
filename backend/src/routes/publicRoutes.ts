@@ -2,10 +2,18 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { optionalAuth } from '../middleware/auth';
 import { db, save, uid } from '../store';
-import { Contact, PaymentMethod, Priority, RouteKey, Shipment, WeightKey } from '../types';
+import { Contact, PaymentMethod, Priority, RouteDefinition, Shipment, WeightKey } from '../types';
 import { AppError } from '../utils/AppError';
 import { asyncHandler } from '../utils/asyncHandler';
-import { quote, ROUTES, SERVICES, serviceKeyFor, STATUS_FLOW, WEIGHTS } from '../utils/tariff';
+import {
+  activeRoutes,
+  quote,
+  resolveRouteForService,
+  SERVICES,
+  serviceKeyFor,
+  STATUS_FLOW,
+  WEIGHTS,
+} from '../utils/tariff';
 import { advanceTimeline, buildEmptyTimeline } from '../utils/timeline';
 import {
   administrativeData,
@@ -48,7 +56,7 @@ const createShipmentSchema = z.object({
   receiver: contactSchema,
   service: z.string().optional(),
   serviceKey: z.string().optional(),
-  route: z.enum(['urbano_a', 'urbano_b', 'urbano_c', 'doc_hl', 'enc_hl']).optional(),
+  route: z.string().min(1).optional(),
   weight: z.enum(['small', 'med', 'large', 'heavy']).optional(),
   priority: z.enum(['normal', 'urgent']).optional(),
   paymentMethod: z.enum([
@@ -71,8 +79,22 @@ const generateCode = () => {
   return `TCE-${year}-${Date.now().toString().slice(-4)}`;
 };
 
+const publicRoute = (route: RouteDefinition) => ({
+  id: route.id,
+  label: route.label,
+  short: route.short,
+  basePrice: route.basePrice,
+  originProvince: route.originProvince,
+  destinationProvince: route.destinationProvince,
+  weightPrices: route.weightPrices,
+  active: route.active,
+});
+
 router.get('/config', (_req, res) => {
-  res.json({ settings: db.settings });
+  res.json({
+    settings: db.settings,
+    routes: activeRoutes().map(publicRoute),
+  });
 });
 
 router.get('/geo/administrative', (_req, res) => {
@@ -88,7 +110,7 @@ router.get('/assistant', (_req, res) => {
 });
 
 const quoteSchema = z.object({
-  route: z.enum(['urbano_a', 'urbano_b', 'urbano_c', 'doc_hl', 'enc_hl']),
+  route: z.string().min(1, 'Seleccione uma rota.'),
   weight: z.enum(['small', 'med', 'large', 'heavy']),
   priority: z.enum(['normal', 'urgent']).default('normal'),
   codEnabled: z.boolean().default(false),
@@ -108,14 +130,24 @@ router.post(
 
     const serviceKey = data.serviceKey || serviceKeyFor(data.service || 'huambo_luanda');
     const service = SERVICES[serviceKey]?.label || data.service || 'Corredor Huambo ↔ Luanda';
-    const route: RouteKey = data.route || SERVICES[serviceKey]?.route || 'enc_hl';
+    const requestedRoute = data.route
+      ? db.routes.find((item) => item.id === data.route && item.active)
+      : undefined;
+    if (data.route && !requestedRoute) {
+      throw new AppError('Rota inválida ou inactiva. Seleccione uma rota disponível.', 400);
+    }
+    const selectedRoute = requestedRoute || resolveRouteForService(serviceKey);
+    if (!selectedRoute) {
+      throw new AppError('Não existe nenhuma rota activa configurada.', 400);
+    }
+    const route = selectedRoute.id;
     const weight: WeightKey = data.weight || 'small';
     const priority: Priority = data.priority || 'normal';
     const codEnabled = Boolean(data.codEnabled);
     const codValue = Math.max(0, Math.round(data.codValue || 0));
     const declaredValue = Math.max(0, Math.round(data.declaredValue || 0));
 
-    const fee = quote({ route, weight, priority, codEnabled, codValue });
+    const fee = quote({ route, weight, priority, codEnabled, codValue }, selectedRoute);
     const code = generateCode();
     const now = new Date().toISOString();
 
@@ -129,7 +161,7 @@ router.post(
         ? `${sender.province} → ${receiver.province}`
         : sender.city !== receiver.city
           ? `${sender.city} → ${receiver.city}`
-          : ROUTES[route].short;
+          : selectedRoute.short;
 
     let originGeo;
     let destinationGeo;

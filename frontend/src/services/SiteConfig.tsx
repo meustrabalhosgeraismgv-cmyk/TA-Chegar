@@ -1,5 +1,14 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 import api from './api';
+import { DEFAULT_ROUTES, type RouteDefinition } from '../data/tariffs';
 
 export interface SiteSettings {
   brandName: string;
@@ -31,30 +40,44 @@ export const fallbackSettings: SiteSettings = {
 
 interface SiteConfigValue {
   settings: SiteSettings;
+  routes: RouteDefinition[];
   whatsappLink: string;
+  refresh: () => Promise<void>;
 }
 
 const SiteConfigContext = createContext<SiteConfigValue>({
   settings: fallbackSettings,
+  routes: DEFAULT_ROUTES,
   whatsappLink: `https://wa.me/244923032816`,
+  refresh: async () => undefined,
 });
 
 export const SiteConfigProvider = ({ children }: { children: ReactNode }) => {
   const [settings, setSettings] = useState<SiteSettings>(fallbackSettings);
+  const [routes, setRoutes] = useState<RouteDefinition[]>(DEFAULT_ROUTES);
+
+  const refresh = useCallback(async () => {
+    try {
+      const { data } = await api.get<{ settings?: SiteSettings; routes?: RouteDefinition[] }>(
+        '/config'
+      );
+      if (data?.settings) setSettings({ ...fallbackSettings, ...data.settings });
+      if (Array.isArray(data?.routes) && data.routes.length > 0) {
+        setRoutes(data.routes);
+      }
+    } catch {
+      // mantém a configuração de reserva enquanto a API não responde
+    }
+  }, []);
 
   useEffect(() => {
-    api
-      .get<{ settings: SiteSettings }>('/config')
-      .then(({ data }) => {
-        if (data?.settings) setSettings({ ...fallbackSettings, ...data.settings });
-      })
-      .catch(() => undefined);
-  }, []);
+    void refresh();
+  }, [refresh]);
 
   const value = useMemo<SiteConfigValue>(() => {
     const digits = settings.whatsapp.replace(/[^\d]/g, '');
-    return { settings, whatsappLink: `https://wa.me/${digits}` };
-  }, [settings]);
+    return { settings, routes, whatsappLink: `https://wa.me/${digits}`, refresh };
+  }, [settings, routes, refresh]);
 
   return <SiteConfigContext.Provider value={value}>{children}</SiteConfigContext.Provider>;
 };

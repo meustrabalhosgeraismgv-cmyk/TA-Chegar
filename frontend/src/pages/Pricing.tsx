@@ -2,18 +2,8 @@ import { Check, Info } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import TariffSimulator from '../components/TariffSimulator';
 import CtaBand from '../components/CtaBand';
-import { PAYMENT_METHODS } from '../data/tariffs';
-
-const RATE_ROWS = [
-  { service: 'Huambo urbano — Zona A (Centro)', price: '1.800 Kz', note: 'Entrega no mesmo dia' },
-  { service: 'Huambo urbano — Zona B (Intermédia)', price: '2.500 Kz', note: 'Entrega no mesmo dia' },
-  { service: 'Huambo urbano — Zona C (Periferia)', price: '3.200 Kz', note: 'Entrega no mesmo dia' },
-  { service: 'Documento Huambo ↔ Luanda', price: '5.000 Kz', note: 'Entrega em mão' },
-  { service: 'Encomenda até 2 kg', price: '6.000 Kz', note: 'Huambo ↔ Luanda' },
-  { service: 'Encomenda 2 kg – 5 kg', price: '8.500 Kz', note: 'Huambo ↔ Luanda' },
-  { service: 'Encomenda 5 kg – 10 kg', price: '12.500 Kz', note: 'Huambo ↔ Luanda' },
-  { service: 'Acima de 10 kg, aéreo e carga', price: 'Sob orçamento', note: 'Conferência de peso' },
-];
+import { useSiteConfig } from '../services/SiteConfig';
+import { DEFAULT_ROUTES, PAYMENT_METHODS, WEIGHTS, formatKz } from '../data/tariffs';
 
 const EXTRAS = [
   {
@@ -33,7 +23,40 @@ const EXTRAS = [
   },
 ];
 
-const Pricing = () => (
+const Pricing = () => {
+  const { routes } = useSiteConfig();
+  const availableRoutes = routes.length > 0 ? routes : DEFAULT_ROUTES;
+  const rateRows = availableRoutes.flatMap((route) => {
+    const note =
+      route.originProvince && route.destinationProvince
+        ? `${route.originProvince} ↔ ${route.destinationProvince}`
+        : 'Tarifa base';
+    if (route.weightPrices) {
+      return (['small', 'med', 'large'] as const)
+        .filter((key) => typeof route.weightPrices?.[key] === 'number')
+        .map((key) => ({
+          service: `${route.short} · ${WEIGHTS[key].label}`,
+          price: formatKz(route.weightPrices?.[key] || 0),
+          note,
+        }));
+    }
+    return [
+      {
+        service: route.label,
+        price: formatKz(route.basePrice),
+        note,
+      },
+    ];
+  });
+  if (availableRoutes.length > 0) {
+    rateRows.push({
+      service: 'Acima de 10 kg, aéreo e carga',
+      price: 'Sob orçamento',
+      note: 'Conferência de peso',
+    });
+  }
+
+  return (
   <div>
     <PageHero
       eyebrow="Tarifas"
@@ -115,7 +138,7 @@ const Pricing = () => (
                 </tr>
               </thead>
               <tbody>
-                {RATE_ROWS.map((row) => (
+                {rateRows.map((row) => (
                   <tr key={row.service}>
                     <td className="font-medium text-brand-navy">{row.service}</td>
                     <td className="whitespace-nowrap font-mono text-mono-sm text-light-secondary">
@@ -162,6 +185,7 @@ const Pricing = () => (
       primaryLabel="Solicitar recolha"
     />
   </div>
-);
+  );
+};
 
 export default Pricing;

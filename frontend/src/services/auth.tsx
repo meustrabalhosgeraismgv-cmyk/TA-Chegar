@@ -8,7 +8,7 @@ import {
 } from 'react';
 import api from './api';
 
-export type Role = 'client' | 'agent' | 'admin';
+export type Role = 'client' | 'agent' | 'operator' | 'admin';
 
 export interface AuthUser {
   id: string;

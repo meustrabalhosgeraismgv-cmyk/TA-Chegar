@@ -4,10 +4,12 @@ import {
   CheckCircle2,
   CreditCard,
   Loader2,
+  Lock,
   Mail,
   MapPin,
   Phone,
   Save,
+  ShieldCheck,
   UserRound,
 } from 'lucide-react';
 import api, { getErrorMessage } from '../services/api';
@@ -42,7 +44,40 @@ const ProfileForm = ({ onSaved }: ProfileFormProps) => {
   const [error, setError] = useState('');
   const [saved, setSaved] = useState(false);
 
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [passwordSaving, setPasswordSaving] = useState(false);
+  const [passwordError, setPasswordError] = useState('');
+  const [passwordSaved, setPasswordSaved] = useState(false);
+
   const isClient = user?.role === 'client';
+
+  const handlePasswordChange = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setPasswordError('');
+    setPasswordSaved(false);
+    if (newPassword.length < 6) {
+      setPasswordError('A nova palavra-passe deve ter pelo menos 6 caracteres.');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPasswordError('A confirmação não corresponde à nova palavra-passe.');
+      return;
+    }
+    setPasswordSaving(true);
+    try {
+      await api.put('/auth/password', { currentPassword, newPassword });
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
+      setPasswordSaved(true);
+    } catch (err) {
+      setPasswordError(getErrorMessage(err, 'Não foi possível alterar a palavra-passe.'));
+    } finally {
+      setPasswordSaving(false);
+    }
+  };
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -78,6 +113,7 @@ const ProfileForm = ({ onSaved }: ProfileFormProps) => {
   };
 
   return (
+    <>
     <form
       onSubmit={handleSubmit}
       className="space-y-4 rounded-lg border border-light-outline-variant bg-white p-4 sm:p-5"
@@ -280,6 +316,93 @@ const ProfileForm = ({ onSaved }: ProfileFormProps) => {
         Guardar dados
       </button>
     </form>
+
+    <form
+      onSubmit={handlePasswordChange}
+      className="space-y-4 rounded-lg border border-light-outline-variant bg-white p-4 sm:p-5"
+    >
+      <div>
+        <h2 className="flex items-center gap-2 font-headline text-title-md text-brand-navy">
+          <ShieldCheck className="h-5 w-5 text-brand-orange" />
+          Alterar palavra-passe
+        </h2>
+        <p className="mt-1 text-body-sm text-light-on-surface-variant">
+          Use uma palavra-passe forte e única para proteger a sua conta.
+        </p>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-3">
+        <label className="flex flex-col gap-1">
+          <span className="font-label text-label-md text-brand-navy">Palavra-passe actual</span>
+          <div className="relative">
+            <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-light-on-surface-variant" />
+            <input
+              required
+              type="password"
+              value={currentPassword}
+              onChange={(event) => {
+                setCurrentPassword(event.target.value);
+                setPasswordSaved(false);
+              }}
+              autoComplete="current-password"
+              className="field field-icon"
+            />
+          </div>
+        </label>
+        <label className="flex flex-col gap-1">
+          <span className="font-label text-label-md text-brand-navy">Nova palavra-passe</span>
+          <div className="relative">
+            <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-light-on-surface-variant" />
+            <input
+              required
+              type="password"
+              value={newPassword}
+              onChange={(event) => {
+                setNewPassword(event.target.value);
+                setPasswordSaved(false);
+              }}
+              autoComplete="new-password"
+              className="field field-icon"
+            />
+          </div>
+        </label>
+        <label className="flex flex-col gap-1">
+          <span className="font-label text-label-md text-brand-navy">Confirmar nova palavra-passe</span>
+          <div className="relative">
+            <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-light-on-surface-variant" />
+            <input
+              required
+              type="password"
+              value={confirmPassword}
+              onChange={(event) => {
+                setConfirmPassword(event.target.value);
+                setPasswordSaved(false);
+              }}
+              autoComplete="new-password"
+              className="field field-icon"
+            />
+          </div>
+        </label>
+      </div>
+
+      {passwordError && (
+        <p className="rounded bg-light-error-container px-3 py-2 text-body-sm text-light-on-error-container">
+          {passwordError}
+        </p>
+      )}
+      {passwordSaved && (
+        <p className="flex items-center gap-1.5 rounded bg-success-container px-3 py-2 text-body-sm text-on-success-container">
+          <CheckCircle2 className="h-4 w-4" />
+          Palavra-passe alterada com sucesso.
+        </p>
+      )}
+
+      <button type="submit" disabled={passwordSaving} className="btn-outline">
+        {passwordSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
+        Alterar palavra-passe
+      </button>
+    </form>
+    </>
   );
 };
 

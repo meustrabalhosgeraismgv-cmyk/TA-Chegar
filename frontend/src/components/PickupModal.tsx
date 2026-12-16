@@ -10,9 +10,10 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowUpRight, Check, Copy, Loader2, X } from 'lucide-react';
 import api, { getErrorMessage } from '../services/api';
 import { useAuth } from '../services/auth';
+import { useSiteConfig } from '../services/SiteConfig';
 import {
+  DEFAULT_ROUTES,
   PAYMENT_METHODS,
-  ROUTES,
   SERVICES,
   WEIGHTS,
   formatKz,
@@ -100,6 +101,8 @@ const PickupModal = ({
 }) => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const { routes } = useSiteConfig();
+  const availableRoutes = routes.length > 0 ? routes : DEFAULT_ROUTES;
 
   const [senderName, setSenderName] = useState('');
   const [senderPhone, setSenderPhone] = useState('');
@@ -147,7 +150,11 @@ const PickupModal = ({
     setReceiverPhone('');
     setDeliveryAddress('');
     const nextService = prefill?.serviceKey || 'huambo_luanda';
-    const nextRoute = prefill?.route || SERVICES[nextService]?.route || 'enc_hl';
+    const preferredRoute = prefill?.route || SERVICES[nextService]?.route;
+    const nextRoute =
+      preferredRoute && availableRoutes.some((item) => item.id === preferredRoute)
+        ? preferredRoute
+        : availableRoutes[0]?.id || 'enc_hl';
     setReceiverLocation(
       nextRoute.startsWith('urbano')
         ? { province: 'Huambo', municipality: 'Huambo', neighborhood: '' }
@@ -163,31 +170,38 @@ const PickupModal = ({
     setDeclaredValue('0');
   }, [open, prefill, user]);
 
+  const selectedRoute =
+    availableRoutes.find((item) => item.id === route) || availableRoutes[0] || DEFAULT_ROUTES[0];
+
   const quote = useMemo(
     () =>
-      quoteTariff({
-        route,
-        weight,
-        priority,
-        codEnabled,
-        codValue: Number(codValue) || 0,
-      }),
-    [route, weight, priority, codEnabled, codValue]
+      quoteTariff(
+        {
+          weight,
+          priority,
+          codEnabled,
+          codValue: Number(codValue) || 0,
+        },
+        selectedRoute
+      ),
+    [selectedRoute, weight, priority, codEnabled, codValue]
   );
 
   if (!open) return null;
 
   const handleServiceChange = (next: string) => {
     setServiceKey(next);
-    const nextRoute = SERVICES[next]?.route;
-    if (nextRoute) {
-      setRoute(nextRoute);
-      setReceiverLocation(
-        nextRoute.startsWith('urbano')
-          ? { province: 'Huambo', municipality: 'Huambo', neighborhood: '' }
-          : { province: 'Luanda', municipality: 'Ingombota', neighborhood: '' }
-      );
-    }
+    const preferredRoute = SERVICES[next]?.route;
+    const nextRoute =
+      preferredRoute && availableRoutes.some((item) => item.id === preferredRoute)
+        ? preferredRoute
+        : availableRoutes[0]?.id || 'enc_hl';
+    setRoute(nextRoute);
+    setReceiverLocation(
+      nextRoute.startsWith('urbano')
+        ? { province: 'Huambo', municipality: 'Huambo', neighborhood: '' }
+        : { province: 'Luanda', municipality: 'Ingombota', neighborhood: '' }
+    );
     if (next === 'droplink') {
       setCodEnabled(true);
     }
@@ -218,7 +232,7 @@ const PickupModal = ({
           city: receiverLocation.municipality,
         },
         serviceKey,
-        route,
+        route: selectedRoute.id,
         weight,
         priority,
         paymentMethod,
@@ -410,13 +424,13 @@ const PickupModal = ({
               </Field>
               <Field label="Rota / Zona">
                 <select
-                  value={route}
+                  value={selectedRoute.id}
                   onChange={(event) => setRoute(event.target.value as RouteKey)}
                   className="field"
                 >
-                  {(Object.keys(ROUTES) as RouteKey[]).map((key) => (
-                    <option key={key} value={key}>
-                      {ROUTES[key].label}
+                  {availableRoutes.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.label}
                     </option>
                   ))}
                 </select>
@@ -507,7 +521,7 @@ const PickupModal = ({
 
             <div className="rounded-lg bg-brand-navy px-4 py-3 text-white">
               <div className="flex items-center justify-between text-body-sm text-light-inverse-primary">
-                <span>{ROUTES[route].short} · {WEIGHTS[weight].short}</span>
+                <span>{selectedRoute.short} · {WEIGHTS[weight].short}</span>
                 <span className="font-mono text-mono-sm text-white">
                   {quote.underQuote ? 'Sob orçamento' : formatKz(quote.total)}
                 </span>

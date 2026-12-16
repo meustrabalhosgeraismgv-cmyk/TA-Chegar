@@ -4,7 +4,6 @@ import api, { getErrorMessage } from '../services/api';
 import StatusBadge from './StatusBadge';
 import TrackingTimeline from './TrackingTimeline';
 import LiveMap from './LiveMap';
-import { EXAMPLE_CODES } from '../data/site';
 import { formatKz } from '../data/tariffs';
 import { locationFull, locationLabel, type GeoPoint, type LiveLocation } from '../utils/geo';
 
@@ -137,22 +136,7 @@ const TrackingPanel = ({ initialCode }: { initialCode?: string }) => {
           </button>
         </form>
 
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-light-on-surface-variant">
-          <span>Exemplos:</span>
-          {EXAMPLE_CODES.map((example) => (
-            <button
-              key={example}
-              type="button"
-              onClick={() => {
-                setCode(example);
-                void trackShipment(example);
-              }}
-              className="rounded border border-light-outline-variant px-2 py-0.5 font-mono text-brand-navy hover:border-brand-orange"
-            >
-              {example}
-            </button>
-          ))}
-        </div>
+
       </div>
 
       <div className="p-5">

@@ -11,11 +11,14 @@ import {
   LogOut,
   Package,
   Plus,
+  Route as RouteIcon,
   Scale,
   Search,
+  Settings,
   Smartphone,
   Truck,
   User,
+  Users,
   Wallet,
   X,
 } from 'lucide-react';
@@ -26,7 +29,12 @@ import StatusBadge from '../components/StatusBadge';
 import LiveMap, { type MapShipment } from '../components/LiveMap';
 import ProfileForm from '../components/ProfileForm';
 import UserAvatar from '../components/UserAvatar';
-import { COURIERS, STATUS_FLOW } from '../data/site';
+import {
+  OpsOperatorsPanel,
+  OpsRoutesPanel,
+  OpsSettingsPanel,
+} from '../components/OpsAdminPanels';
+import { STATUS_FLOW } from '../data/site';
 import { formatKz } from '../data/tariffs';
 import { locationLabel, type GeoPoint, type LiveLocation } from '../utils/geo';
 
@@ -116,14 +124,38 @@ interface Reconciliation {
   difference: number;
 }
 
-type Tab = 'visao' | 'encomendas' | 'manifestos' | 'reconciliacao' | 'incidentes' | 'perfil';
+interface StaffMember {
+  id: string;
+  name: string;
+  role: string;
+}
 
-const NAV: { key: Tab; label: string; icon: typeof LayoutDashboard }[] = [
+const roleLabels: Record<string, string> = {
+  admin: 'TI / Administrador',
+  operator: 'Operador',
+  agent: 'Estafeta',
+};
+
+type Tab =
+  | 'visao'
+  | 'encomendas'
+  | 'manifestos'
+  | 'reconciliacao'
+  | 'incidentes'
+  | 'rotas'
+  | 'configuracoes'
+  | 'operadores'
+  | 'perfil';
+
+const NAV: { key: Tab; label: string; icon: typeof LayoutDashboard; adminOnly?: boolean }[] = [
   { key: 'visao', label: 'Visão geral', icon: LayoutDashboard },
   { key: 'encomendas', label: 'Encomendas', icon: Package },
   { key: 'manifestos', label: 'Manifestos', icon: ClipboardList },
   { key: 'reconciliacao', label: 'Reconciliação', icon: Scale },
   { key: 'incidentes', label: 'Incidentes', icon: AlertTriangle },
+  { key: 'rotas', label: 'Rotas & Tarifas', icon: RouteIcon },
+  { key: 'configuracoes', label: 'Configurações', icon: Settings, adminOnly: true },
+  { key: 'operadores', label: 'Operadores', icon: Users, adminOnly: true },
   { key: 'perfil', label: 'Perfil', icon: User },
 ];
 
@@ -138,10 +170,12 @@ const formatDateTime = (iso: string) =>
 const Ops = () => {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
+  const navItems = NAV.filter((item) => !item.adminOnly || user?.role === 'admin');
 
   const [tab, setTab] = useState<Tab>('visao');
   const [shipments, setShipments] = useState<Shipment[]>([]);
   const [manifests, setManifests] = useState<Manifest[]>([]);
+  const [staff, setStaff] = useState<StaffMember[]>([]);
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [recon, setRecon] = useState<Reconciliation | null>(null);
   const [loading, setLoading] = useState(true);
@@ -163,17 +197,28 @@ const Ops = () => {
   const [incValue, setIncValue] = useState('0');
   const [creatingIncident, setCreatingIncident] = useState(false);
 
+  const refreshStaff = async () => {
+    try {
+      const { data } = await api.get<{ staff: StaffMember[] }>('/ops/staff');
+      setStaff(data.staff);
+    } catch {
+      // mantém a lista de equipa conhecida
+    }
+  };
+
   const loadAll = async () => {
-    const [shipmentsRes, manifestsRes, reconRes, incidentsRes] = await Promise.all([
+    const [shipmentsRes, manifestsRes, reconRes, incidentsRes, staffRes] = await Promise.all([
       api.get<{ shipments: Shipment[] }>('/ops/shipments'),
       api.get<{ manifests: Manifest[] }>('/ops/manifests'),
       api.get<Reconciliation>('/ops/reconciliation'),
       api.get<{ incidents: Incident[] }>('/ops/incidents'),
+      api.get<{ staff: StaffMember[] }>('/ops/staff'),
     ]);
     setShipments(shipmentsRes.data.shipments);
     setManifests(manifestsRes.data.manifests);
     setRecon(reconRes.data);
     setIncidents(incidentsRes.data.incidents);
+    setStaff(staffRes.data.staff);
   };
 
   useEffect(() => {
@@ -311,7 +356,9 @@ const Ops = () => {
           <div className="flex items-center gap-3">
             <div className="hidden text-right sm:block">
               <p className="font-label text-label-md font-semibold text-brand-navy">{user?.name}</p>
-              <p className="text-[11px] capitalize text-light-on-surface-variant">{user?.role}</p>
+              <p className="text-[11px] text-light-on-surface-variant">
+                {roleLabels[user?.role || ''] || user?.role}
+              </p>
             </div>
             <button
               type="button"
@@ -336,7 +383,7 @@ const Ops = () => {
       <div className="container-page grid gap-6 py-6 lg:grid-cols-[220px_1fr]">
         <aside className="hidden lg:block">
           <nav className="sticky top-24 space-y-1">
-            {NAV.map((item) => {
+            {navItems.map((item) => {
               const Icon = item.icon;
               return (
                 <button
@@ -366,7 +413,7 @@ const Ops = () => {
 
         <main className="min-w-0">
           <div className="no-scrollbar mb-4 flex gap-2 overflow-x-auto lg:hidden">
-            {NAV.map((item) => (
+            {navItems.map((item) => (
               <button
                 key={item.key}
                 type="button"
@@ -842,6 +889,14 @@ const Ops = () => {
                 </div>
               )}
 
+              {tab === 'rotas' && <OpsRoutesPanel />}
+
+              {tab === 'configuracoes' && user?.role === 'admin' && <OpsSettingsPanel />}
+
+              {tab === 'operadores' && user?.role === 'admin' && (
+                <OpsOperatorsPanel onChanged={refreshStaff} />
+              )}
+
               {tab === 'perfil' && (
                 <div className="max-w-2xl space-y-4">
                   <div>
@@ -861,6 +916,7 @@ const Ops = () => {
       {manage && (
         <ManageShipmentModal
           shipment={manage}
+          staff={staff}
           onClose={() => setManage(null)}
           onUpdated={handleShipmentUpdated}
           onError={setError}
@@ -978,16 +1034,18 @@ const ShipmentsTable = ({
 
 const ManageShipmentModal = ({
   shipment,
+  staff,
   onClose,
   onUpdated,
   onError,
 }: {
   shipment: Shipment;
+  staff: StaffMember[];
   onClose: () => void;
   onUpdated: (shipment: Shipment) => void;
   onError: (message: string) => void;
 }) => {
-  const [courier, setCourier] = useState(shipment.courier || COURIERS[0]);
+  const [courier, setCourier] = useState(shipment.courier || staff[0]?.name || '');
   const [zone, setZone] = useState(shipment.zone || 'Zona A');
   const [statusIndex, setStatusIndex] = useState(shipment.statusIndex);
   const [saving, setSaving] = useState(false);
@@ -1054,17 +1112,21 @@ const ManageShipmentModal = ({
               Atribuir estafeta
             </p>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <select
-                value={courier}
-                onChange={(event) => setCourier(event.target.value)}
-                className="field"
-              >
-                {COURIERS.map((name) => (
-                  <option key={name} value={name}>
-                    {name}
-                  </option>
-                ))}
-              </select>
+              <div>
+                <input
+                  list="ops-staff-list"
+                  required
+                  value={courier}
+                  onChange={(event) => setCourier(event.target.value)}
+                  placeholder="Estafeta ou transportador"
+                  className="field"
+                />
+                <datalist id="ops-staff-list">
+                  {staff.map((member) => (
+                    <option key={member.id} value={member.name} />
+                  ))}
+                </datalist>
+              </div>
               <select value={zone} onChange={(event) => setZone(event.target.value)} className="field">
                 <option>Zona A</option>
                 <option>Zona B</option>

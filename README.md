@@ -1,6 +1,6 @@
 # TA-Chegar
 
-Sistema web da **Tá Chegar Express** – Logística e Distribuição, Lda.: website institucional, rastreio de encomendas em tempo real, área do cliente, painel de operações e aplicação do estafeta.
+Sistema web da **Tá Chegar Express** – Logística e Distribuição, Lda.: website institucional, rastreio de encomendas em tempo real, área do cliente, painel de operações, gestão de rotas/operadores e aplicação do estafeta.
 
 **Em produção:**
 - Website: https://ta-chegar-express.netlify.app
@@ -14,9 +14,24 @@ Sistema web da **Tá Chegar Express** – Logística e Distribuição, Lda.: web
 ## Estrutura
 
 ```text
-backend/   API REST, autenticação, encomendas, manifestos, mapa e seed
-frontend/  SPA React (website, portal do cliente, operações e estafeta)
+backend/   API REST, autenticação, encomendas, manifestos, mapa, rotas, operadores e seed
+frontend/  SPA React (website, portal do cliente, operações, gestão TI e estafeta)
 ```
+
+## Perfis e permissões
+
+- **Cliente (`client`):** criado apenas pelo auto-registo no site; acede ao portal, encomendas e perfil.
+- **Estafeta (`agent`):** criado pelo TI/Administrador no painel de operações; acede à aplicação do estafeta.
+- **Operador (`operator`):** criado pelo TI/Administrador; acede ao painel de operações, encomendas, manifestos, reconciliação, incidentes e gestão de rotas/tarifas.
+- **TI / Administrador (`admin`):** conta operadora inicial definida por `ADMIN_EMAIL`; além das funções do operador, gere operadores, configurações institucionais e credenciais de qualquer operador.
+
+O registo público cria sempre uma conta de cliente, mesmo que o pedido inclua outro perfil.
+
+## Rotas e tarifas
+
+As rotas são configuradas no painel **Operações → Rotas & Tarifas** e guardadas na base de dados. Cada rota define nome, nome curto, províncias, preço base, preços opcionais por peso (`small`, `med`, `large`) e estado activo. O simulador, a tabela pública de tarifas, a cotação e a criação de encomendas usam apenas rotas activas. A urgência acresce 25% e o COD tem comissão de 5%.
+
+A base arranca limpa: sem encomendas, manifestos, incidentes ou contas de demonstração. A primeira execução cria apenas o operador TI, as rotas base, as configurações e a base de conhecimento do assistente.
 
 ## Instalação e execução
 
@@ -37,7 +52,11 @@ Para desenvolvimento:
 npm run dev
 ```
 
-Variáveis de ambiente disponíveis em `backend/.env.example`. Em produção (`NODE_ENV=production`) são obrigatórios `JWT_SECRET` e `MONGODB_URI`. Para email de boas-vindas e sincronização de contactos, configurar `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME`, `BREVO_LIST_ID` e `APP_URL`.
+Variáveis de ambiente disponíveis em `backend/.env.example`. Em produção (`NODE_ENV=production`) são obrigatórios `JWT_SECRET` e `MONGODB_URI`. Configurar também:
+
+- `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`: conta TI/Administrador inicial. A conta é criada apenas se não existir; alterar a palavra-passe posteriormente no perfil.
+- `CLIENT_ORIGIN`: origens permitidas do frontend.
+- `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME`, `BREVO_LIST_ID` e `APP_URL`: email de boas-vindas e sincronização de contactos.
 
 ### Frontend
 

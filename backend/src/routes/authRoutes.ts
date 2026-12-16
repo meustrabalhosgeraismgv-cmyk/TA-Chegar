@@ -194,6 +194,30 @@ router.put(
   })
 );
 
+const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1, 'Indique a palavra-passe actual.'),
+  newPassword: z.string().min(6, 'A nova palavra-passe deve ter pelo menos 6 caracteres.'),
+});
+
+router.put(
+  '/password',
+  authenticate,
+  asyncHandler(async (req, res) => {
+    const data = changePasswordSchema.parse(req.body);
+    const user = db.users.find((item) => item.id === req.user!.id);
+    if (!user) throw new AppError('Conta não encontrada.', 404);
+
+    const matches = bcrypt.compareSync(data.currentPassword, user.passwordHash);
+    if (!matches) {
+      throw new AppError('A palavra-passe actual não está correcta.', 400);
+    }
+
+    user.passwordHash = bcrypt.hashSync(data.newPassword, 10);
+    save();
+    res.json({ ok: true });
+  })
+);
+
 router.get('/me', authenticate, (req, res) => {
   res.json({ user: req.user });
 });

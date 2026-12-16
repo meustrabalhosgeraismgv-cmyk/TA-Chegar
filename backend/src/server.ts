@@ -73,10 +73,7 @@ const start = async () => {
         env.mongoUri ? `MongoDB (${env.mongoDbName})` : path.resolve(__dirname, '../data/db.json')
       }`
     );
-    console.log('[api] Contas de demonstração:');
-    console.log(`      admin    -> ${env.adminEmail} / ${env.adminPassword}`);
-    console.log(`      cliente  -> ${env.demoClientEmail} / ${env.demoClientPassword}`);
-    console.log(`      estafeta -> ${env.courierEmail} / ${env.courierPassword}`);
+    console.log(`[api] Operador TI: ${env.adminEmail}`);
   });
 
   const shutdown = async (signal: string) => {

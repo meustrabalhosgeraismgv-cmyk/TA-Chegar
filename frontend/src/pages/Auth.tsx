@@ -25,7 +25,11 @@ import { useSiteConfig, whatsappFor } from '../services/SiteConfig';
 
 type Mode = 'login' | 'registo';
 
-const roleHome = (role: string) => (role === 'client' ? '/portal' : '/operacoes');
+const roleHome = (role: string) => {
+  if (role === 'client') return '/portal';
+  if (role === 'agent') return '/estafeta';
+  return '/operacoes';
+};
 
 const Auth = () => {
   const navigate = useNavigate();

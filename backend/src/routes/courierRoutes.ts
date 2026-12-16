@@ -8,7 +8,7 @@ import { advanceTimeline, setNote } from '../utils/timeline';
 import { STATUS_FLOW } from '../utils/tariff';
 
 const router = Router();
-router.use(authenticate, requireRole('agent', 'admin'));
+router.use(authenticate, requireRole('agent', 'operator', 'admin'));
 
 const checklistItems = [
   'Mota & Combustível',

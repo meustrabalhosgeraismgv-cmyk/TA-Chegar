@@ -1,6 +1,17 @@
-export type RouteKey = 'urbano_a' | 'urbano_b' | 'urbano_c' | 'doc_hl' | 'enc_hl';
+export type RouteKey = string;
 export type WeightKey = 'small' | 'med' | 'large' | 'heavy';
 export type Priority = 'normal' | 'urgent';
+
+export interface RouteDefinition {
+  id: string;
+  label: string;
+  short: string;
+  basePrice: number;
+  originProvince?: string;
+  destinationProvince?: string;
+  weightPrices?: Partial<Record<'small' | 'med' | 'large', number>>;
+  active?: boolean;
+}
 
 export interface FeeQuote {
   base: number;
@@ -11,13 +22,54 @@ export interface FeeQuote {
   underQuote: boolean;
 }
 
-export const ROUTES: Record<RouteKey, { label: string; short: string }> = {
-  urbano_a: { label: 'Huambo Urbano — Zona A (Centro)', short: 'Huambo · Zona A' },
-  urbano_b: { label: 'Huambo Urbano — Zona B (Intermédia)', short: 'Huambo · Zona B' },
-  urbano_c: { label: 'Huambo Urbano — Zona C (Periferia)', short: 'Huambo · Zona C' },
-  doc_hl: { label: 'Documento Express (Huambo ↔ Luanda)', short: 'Documento Huambo ↔ Luanda' },
-  enc_hl: { label: 'Encomenda (Huambo ↔ Luanda)', short: 'Encomenda Huambo ↔ Luanda' },
-};
+export const DEFAULT_ROUTES: RouteDefinition[] = [
+  {
+    id: 'urbano_a',
+    label: 'Huambo Urbano — Zona A (Centro)',
+    short: 'Huambo · Zona A',
+    basePrice: 1800,
+    originProvince: 'Huambo',
+    destinationProvince: 'Huambo',
+    active: true,
+  },
+  {
+    id: 'urbano_b',
+    label: 'Huambo Urbano — Zona B (Intermédia)',
+    short: 'Huambo · Zona B',
+    basePrice: 2500,
+    originProvince: 'Huambo',
+    destinationProvince: 'Huambo',
+    active: true,
+  },
+  {
+    id: 'urbano_c',
+    label: 'Huambo Urbano — Zona C (Periferia)',
+    short: 'Huambo · Zona C',
+    basePrice: 3200,
+    originProvince: 'Huambo',
+    destinationProvince: 'Huambo',
+    active: true,
+  },
+  {
+    id: 'doc_hl',
+    label: 'Documento Express (Huambo ↔ Luanda)',
+    short: 'Documento Huambo ↔ Luanda',
+    basePrice: 5000,
+    originProvince: 'Huambo',
+    destinationProvince: 'Luanda',
+    active: true,
+  },
+  {
+    id: 'enc_hl',
+    label: 'Encomenda (Huambo ↔ Luanda)',
+    short: 'Encomenda Huambo ↔ Luanda',
+    basePrice: 6000,
+    originProvince: 'Huambo',
+    destinationProvince: 'Luanda',
+    weightPrices: { small: 6000, med: 8500, large: 12500 },
+    active: true,
+  },
+];
 
 export const WEIGHTS: Record<WeightKey, { label: string; short: string }> = {
   small: { label: 'Encomenda pequena (até 2 kg)', short: 'até 2 kg' },
@@ -42,32 +94,28 @@ export const PAYMENT_METHODS = [
   'Conta Empresarial',
 ] as const;
 
-const encBase = (weight: WeightKey) => {
-  if (weight === 'small') return 6000;
-  if (weight === 'med') return 8500;
-  if (weight === 'large') return 12500;
-  return 0;
+export const routePriceForWeight = (route: RouteDefinition, weight: WeightKey) => {
+  if (weight === 'heavy') return 0;
+  const specific = route.weightPrices?.[weight];
+  return typeof specific === 'number' ? specific : route.basePrice;
 };
 
-export const quoteTariff = (input: {
-  route: RouteKey;
-  weight: WeightKey;
-  priority: Priority;
-  codEnabled: boolean;
-  codValue: number;
-}): FeeQuote => {
+export const quoteTariff = (
+  input: {
+    weight: WeightKey;
+    priority: Priority;
+    codEnabled: boolean;
+    codValue: number;
+  },
+  route: RouteDefinition
+): FeeQuote => {
   const codValue = Math.max(0, Math.round(input.codValue || 0));
 
   if (input.weight === 'heavy') {
     return { base: 0, urgency: 0, codFee: 0, total: 0, net: 0, underQuote: true };
   }
 
-  const base =
-    input.route === 'enc_hl'
-      ? encBase(input.weight)
-      : { urbano_a: 1800, urbano_b: 2500, urbano_c: 3200, doc_hl: 5000, enc_hl: 6000 }[
-          input.route
-        ];
+  const base = routePriceForWeight(route, input.weight);
   const urgency = input.priority === 'urgent' ? Math.round(base * 0.25) : 0;
   const codFee = input.codEnabled ? Math.round(codValue * 0.05) : 0;
   const total = base + urgency + codFee;

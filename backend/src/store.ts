@@ -30,6 +30,7 @@ const emptyDb = (): DB => ({
   addresses: [],
   knowledge: [],
   checklists: [],
+  routes: [],
   settings: { ...defaultSettings },
 });
 
@@ -43,6 +44,7 @@ const normalizeDb = (parsed?: Partial<DB> | null): DB => ({
   addresses: Array.isArray(parsed?.addresses) ? parsed!.addresses : [],
   knowledge: Array.isArray(parsed?.knowledge) ? parsed!.knowledge : [],
   checklists: Array.isArray(parsed?.checklists) ? parsed!.checklists : [],
+  routes: Array.isArray(parsed?.routes) ? parsed!.routes : [],
   settings: { ...defaultSettings, ...(parsed?.settings || {}) },
 });
 

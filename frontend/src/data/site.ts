@@ -145,10 +145,6 @@ export const TESTIMONIALS = [
   },
 ];
 
-export const EXAMPLE_CODES = ['TCE-2026-0842', 'HBL-2026-0319', 'TCE-2026-0915'];
-
-export const COURIERS = ['Estafeta Rui', 'Estafeta Mateus', 'Transportador Parceiro #02'];
-
 export const PICKUP_SERVICE_OPTIONS = [
   { key: 'huambo_express', label: 'Huambo Express (Urbano)' },
   { key: 'huambo_luanda', label: 'Corredor Huambo ↔ Luanda' },

@@ -19,7 +19,11 @@ import Ops from './pages/Ops';
 import Courier from './pages/Courier';
 import NotFound from './pages/NotFound';
 
-const homeFor = (role: Role) => (role === 'client' ? '/portal' : '/operacoes');
+const homeFor = (role: Role) => {
+  if (role === 'client') return '/portal';
+  if (role === 'agent') return '/estafeta';
+  return '/operacoes';
+};
 
 const FullScreenLoader = () => (
   <div className="grid min-h-screen place-items-center bg-light-surface">
@@ -76,7 +80,7 @@ const App = () => (
             <Route
               path="/operacoes"
               element={
-                <Protected roles={['agent', 'admin']}>
+                <Protected roles={['operator', 'admin']}>
                   <Ops />
                 </Protected>
               }
@@ -84,7 +88,7 @@ const App = () => (
             <Route
               path="/estafeta"
               element={
-                <Protected roles={['agent', 'admin']}>
+                <Protected roles={['agent', 'operator', 'admin']}>
                   <Courier />
                 </Protected>
               }

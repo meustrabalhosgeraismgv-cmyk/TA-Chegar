@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, MapPin, Package, Sparkles } from 'lucide-react';
 import { usePickup } from './PickupModal';
+import { useSiteConfig } from '../services/SiteConfig';
 import {
-  ROUTES,
+  DEFAULT_ROUTES,
   WEIGHTS,
   formatKz,
   quoteTariff,
@@ -13,15 +14,23 @@ import {
 
 const TariffSimulator = () => {
   const { openPickup } = usePickup();
-  const [route, setRoute] = useState<RouteKey>('enc_hl');
+  const { routes } = useSiteConfig();
+  const availableRoutes = routes.length > 0 ? routes : DEFAULT_ROUTES;
+  const [routeId, setRouteId] = useState<RouteKey>('enc_hl');
   const [weight, setWeight] = useState<WeightKey>('small');
   const [priority, setPriority] = useState<Priority>('normal');
   const [codEnabled, setCodEnabled] = useState(false);
   const [codValue, setCodValue] = useState('30000');
+  const selectedRoute =
+    availableRoutes.find((item) => item.id === routeId) || availableRoutes[0];
 
   const quote = useMemo(
-    () => quoteTariff({ route, weight, priority, codEnabled, codValue: Number(codValue) || 0 }),
-    [route, weight, priority, codEnabled, codValue]
+    () =>
+      quoteTariff(
+        { weight, priority, codEnabled, codValue: Number(codValue) || 0 },
+        selectedRoute
+      ),
+    [selectedRoute, weight, priority, codEnabled, codValue]
   );
 
   return (
@@ -37,13 +46,13 @@ const TariffSimulator = () => {
           <div className="relative">
             <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-light-on-surface-variant" />
             <select
-              value={route}
-              onChange={(event) => setRoute(event.target.value as RouteKey)}
+              value={selectedRoute.id}
+              onChange={(event) => setRouteId(event.target.value)}
               className="field field-icon"
             >
-              {(Object.keys(ROUTES) as RouteKey[]).map((key) => (
-                <option key={key} value={key}>
-                  {ROUTES[key].label}
+              {availableRoutes.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.label}
                 </option>
               ))}
             </select>
@@ -148,7 +157,13 @@ const TariffSimulator = () => {
             <button
               type="button"
               onClick={() =>
-                openPickup({ route, weight, priority, codEnabled, codValue: Number(codValue) || 0 })
+                openPickup({
+                  route: selectedRoute.id,
+                  weight,
+                  priority,
+                  codEnabled,
+                  codValue: Number(codValue) || 0,
+                })
               }
               className="btn-orange mt-3 w-full"
             >
