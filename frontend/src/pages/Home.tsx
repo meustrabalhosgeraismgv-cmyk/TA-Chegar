@@ -433,7 +433,7 @@ const Home = () => {
                 </span>
               </div>
               <p className="mt-1 text-[11px] text-light-on-surface-variant">
-                COD recebido menos tarifa e comissão · conta demo.
+                COD recebido menos tarifa e comissão · exemplo ilustrativo.
               </p>
             </figcaption>
           </figure>

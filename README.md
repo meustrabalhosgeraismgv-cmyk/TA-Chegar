@@ -8,7 +8,7 @@ Sistema web da **Tá Chegar Express** – Logística e Distribuição, Lda.: web
 
 ## Tecnologias
 
-- **Backend:** Node.js, Express, TypeScript, Zod, JWT, bcrypt, MongoDB Atlas em produção (JSON local em desenvolvimento)
+- **Backend:** Node.js, Express, TypeScript, Zod, JWT, bcrypt, MongoDB Atlas em produção (JSON local em desenvolvimento), Brevo (email transacional e contactos)
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS, Leaflet / React Leaflet
 
 ## Estrutura
@@ -37,7 +37,7 @@ Para desenvolvimento:
 npm run dev
 ```
 
-Variáveis de ambiente disponíveis em `backend/.env.example`. Em produção (`NODE_ENV=production`) são obrigatórios `JWT_SECRET` e `MONGODB_URI`.
+Variáveis de ambiente disponíveis em `backend/.env.example`. Em produção (`NODE_ENV=production`) são obrigatórios `JWT_SECRET` e `MONGODB_URI`. Para email de boas-vindas e sincronização de contactos, configurar `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME`, `BREVO_LIST_ID` e `APP_URL`.
 
 ### Frontend
 

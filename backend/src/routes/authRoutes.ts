@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 import { Router } from 'express';
 import { z } from 'zod';
+import { env } from '../config/env';
 import { authenticate, signToken, toAuthUser } from '../middleware/auth';
 import { db, save, uid } from '../store';
 import { AccountType, User } from '../types';
@@ -8,6 +9,7 @@ import { AppError } from '../utils/AppError';
 import { asyncHandler } from '../utils/asyncHandler';
 import { normalizePhone } from '../utils/format';
 import { isKnownMunicipality, isKnownProvince } from '../utils/geo';
+import { addRegisteredContact, sendWelcomeEmail } from '../services/brevo';
 
 const router = Router();
 
@@ -95,6 +97,21 @@ router.post(
     save();
 
     res.status(201).json({ token: signToken(user), user: toAuthUser(user) });
+
+    if (env.brevoApiKey) {
+      void sendWelcomeEmail(user)
+        .then((result) => {
+          if (result?.messageId) {
+            console.log(`[brevo] Email de boas-vindas enviado (messageId=${result.messageId}).`);
+          }
+        })
+        .catch((error) => {
+          console.warn('[brevo] Falha ao enviar email de boas-vindas.', error);
+        });
+      void addRegisteredContact(user).catch((error) => {
+        console.warn('[brevo] Falha ao adicionar contacto à lista.', error);
+      });
+    }
   })
 );
 

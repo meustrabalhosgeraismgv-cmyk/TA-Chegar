@@ -152,7 +152,7 @@ const Business = () => {
                 </div>
               </div>
               <p className="mt-2 text-[11px] text-light-on-surface-variant">
-                Exemplo de conta demo. Valores variam com a tarifa e a comissão de 5%.
+                Exemplo ilustrativo. Valores variam com a tarifa e a comissão de 5%.
               </p>
             </div>
           </div>

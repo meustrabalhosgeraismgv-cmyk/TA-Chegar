@@ -25,26 +25,7 @@ import { useSiteConfig, whatsappFor } from '../services/SiteConfig';
 
 type Mode = 'login' | 'registo';
 
-const DEMO_IDENTIFIER = 'cliente@demo.ao';
-const DEMO_PASSWORD = 'cliente123';
-
 const roleHome = (role: string) => (role === 'client' ? '/portal' : '/operacoes');
-
-const DEMOS = [
-  { label: 'Cliente demo', email: 'cliente@demo.ao', password: 'cliente123', hint: 'Portal & DropLink' },
-  {
-    label: 'Operações',
-    email: 'admin@tachegarexpress.ao',
-    password: 'tce-admin-2026',
-    hint: 'Painel admin',
-  },
-  {
-    label: 'Estafeta',
-    email: 'estafeta@tachegarexpress.ao',
-    password: 'estafeta123',
-    hint: 'App mobile',
-  },
-];
 
 const Auth = () => {
   const navigate = useNavigate();
@@ -56,8 +37,8 @@ const Auth = () => {
     new URLSearchParams(location.search).get('modo') === 'registo' ? 'registo' : 'login';
   const [mode, setMode] = useState<Mode>(initialMode);
 
-  const [identifier, setIdentifier] = useState(initialMode === 'login' ? DEMO_IDENTIFIER : '');
-  const [password, setPassword] = useState(initialMode === 'login' ? DEMO_PASSWORD : '');
+  const [identifier, setIdentifier] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
   const [name, setName] = useState('');
@@ -88,19 +69,9 @@ const Auth = () => {
   const switchMode = (next: Mode) => {
     setMode(next);
     setError('');
-    if (next === 'login') {
-      setIdentifier(DEMO_IDENTIFIER);
-      setPassword(DEMO_PASSWORD);
-    } else {
+    if (next === 'registo') {
       setPassword('');
     }
-  };
-
-  const useDemo = (demo: (typeof DEMOS)[number]) => {
-    setMode('login');
-    setIdentifier(demo.email);
-    setPassword(demo.password);
-    setError('');
   };
 
   const handleLogin = async (event: React.FormEvent) => {
@@ -260,7 +231,7 @@ const Auth = () => {
                       required
                       value={identifier}
                       onChange={(event) => setIdentifier(event.target.value)}
-                      placeholder="cliente@demo.ao"
+                      placeholder="o.seu@email.com"
                       autoComplete="username"
                       className="field field-icon"
                     />
@@ -290,12 +261,6 @@ const Auth = () => {
                     </button>
                   </div>
                 </label>
-
-                {identifier === DEMO_IDENTIFIER && password === DEMO_PASSWORD && (
-                  <p className="rounded bg-brand-orange-tint px-3 py-2 text-[11px] text-light-secondary">
-                    Conta demo pré-preenchida — basta clicar em <strong>Entrar no portal</strong>.
-                  </p>
-                )}
 
                 {error && (
                   <p className="rounded bg-light-error-container px-3 py-2 text-body-sm text-light-on-error-container">
@@ -484,34 +449,6 @@ const Auth = () => {
                 </p>
               </form>
             )}
-
-            <div className="mt-6 rounded-lg border border-light-outline-variant bg-light-surface-container-low p-3">
-              <p className="font-label text-label-sm uppercase tracking-wide text-light-on-surface-variant">
-                Contas de demonstração
-              </p>
-              <div className="mt-2 space-y-1.5">
-                {DEMOS.map((demo) => (
-                  <button
-                    key={demo.email}
-                    type="button"
-                    onClick={() => useDemo(demo)}
-                    className="flex w-full items-center justify-between gap-2 rounded border border-transparent bg-white px-2.5 py-1.5 text-left hover:border-brand-orange"
-                  >
-                    <span>
-                      <span className="block text-label-md font-semibold text-brand-navy">
-                        {demo.label}
-                      </span>
-                      <span className="block font-mono text-[11px] text-light-on-surface-variant">
-                        {demo.email} · {demo.password}
-                      </span>
-                    </span>
-                    <span className="text-[10px] font-semibold uppercase tracking-wide text-light-secondary">
-                      {demo.hint}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </div>

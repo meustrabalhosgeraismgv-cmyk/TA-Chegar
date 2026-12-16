@@ -24,6 +24,11 @@ export const env = {
   demoClientPassword: process.env.DEMO_CLIENT_PASSWORD || 'cliente123',
   courierEmail: process.env.COURIER_EMAIL || 'estafeta@tachegarexpress.ao',
   courierPassword: process.env.COURIER_PASSWORD || 'estafeta123',
+  brevoApiKey: process.env.BREVO_API_KEY?.trim() || '',
+  brevoSenderEmail: process.env.BREVO_SENDER_EMAIL?.trim() || 'meustrabalhosgeraismgv@gmail.com',
+  brevoSenderName: process.env.BREVO_SENDER_NAME?.trim() || 'Tá Chegar',
+  brevoListId: Number(process.env.BREVO_LIST_ID || 0) || 0,
+  appUrl: process.env.APP_URL?.trim() || 'https://ta-chegar-express.netlify.app',
   clientOrigins: (
     process.env.CLIENT_ORIGIN ||
     'http://localhost:5173,http://localhost:4173,http://localhost:5174,http://localhost:4174'
