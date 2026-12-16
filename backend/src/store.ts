@@ -31,7 +31,9 @@ const emptyDb = (): DB => ({
   knowledge: [],
   checklists: [],
   routes: [],
+  items: [],
   settings: { ...defaultSettings },
+  meta: {},
 });
 
 const normalizeDb = (parsed?: Partial<DB> | null): DB => ({
@@ -45,7 +47,9 @@ const normalizeDb = (parsed?: Partial<DB> | null): DB => ({
   knowledge: Array.isArray(parsed?.knowledge) ? parsed!.knowledge : [],
   checklists: Array.isArray(parsed?.checklists) ? parsed!.checklists : [],
   routes: Array.isArray(parsed?.routes) ? parsed!.routes : [],
+  items: Array.isArray(parsed?.items) ? parsed!.items : [],
   settings: { ...defaultSettings, ...(parsed?.settings || {}) },
+  meta: parsed?.meta && typeof parsed.meta === 'object' ? parsed.meta : {},
 });
 
 const loadFile = (): DB => {

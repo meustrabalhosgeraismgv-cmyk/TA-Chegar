@@ -9,6 +9,7 @@ import {
 } from 'react';
 import api from './api';
 import { DEFAULT_ROUTES, type RouteDefinition } from '../data/tariffs';
+import type { SiteItem } from '../data/site';
 
 export interface SiteSettings {
   brandName: string;
@@ -41,6 +42,8 @@ export const fallbackSettings: SiteSettings = {
 interface SiteConfigValue {
   settings: SiteSettings;
   routes: RouteDefinition[];
+  items: SiteItem[];
+  ready: boolean;
   whatsappLink: string;
   refresh: () => Promise<void>;
 }
@@ -48,6 +51,8 @@ interface SiteConfigValue {
 const SiteConfigContext = createContext<SiteConfigValue>({
   settings: fallbackSettings,
   routes: DEFAULT_ROUTES,
+  items: [],
+  ready: false,
   whatsappLink: `https://wa.me/244923032816`,
   refresh: async () => undefined,
 });
@@ -55,15 +60,23 @@ const SiteConfigContext = createContext<SiteConfigValue>({
 export const SiteConfigProvider = ({ children }: { children: ReactNode }) => {
   const [settings, setSettings] = useState<SiteSettings>(fallbackSettings);
   const [routes, setRoutes] = useState<RouteDefinition[]>(DEFAULT_ROUTES);
+  const [items, setItems] = useState<SiteItem[]>([]);
+  const [ready, setReady] = useState(false);
 
   const refresh = useCallback(async () => {
     try {
-      const { data } = await api.get<{ settings?: SiteSettings; routes?: RouteDefinition[] }>(
-        '/config'
-      );
+      const { data } = await api.get<{
+        settings?: SiteSettings;
+        routes?: RouteDefinition[];
+        items?: SiteItem[];
+      }>('/config');
       if (data?.settings) setSettings({ ...fallbackSettings, ...data.settings });
       if (Array.isArray(data?.routes) && data.routes.length > 0) {
         setRoutes(data.routes);
+      }
+      if (Array.isArray(data?.items)) {
+        setItems(data.items);
+        setReady(true);
       }
     } catch {
       // mantém a configuração de reserva enquanto a API não responde
@@ -76,8 +89,8 @@ export const SiteConfigProvider = ({ children }: { children: ReactNode }) => {
 
   const value = useMemo<SiteConfigValue>(() => {
     const digits = settings.whatsapp.replace(/[^\d]/g, '');
-    return { settings, routes, whatsappLink: `https://wa.me/${digits}`, refresh };
-  }, [settings, routes, refresh]);
+    return { settings, routes, items, ready, whatsappLink: `https://wa.me/${digits}`, refresh };
+  }, [settings, routes, items, ready, refresh]);
 
   return <SiteConfigContext.Provider value={value}>{children}</SiteConfigContext.Provider>;
 };

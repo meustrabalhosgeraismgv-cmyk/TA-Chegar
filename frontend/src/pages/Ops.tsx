@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ClipboardList,
   Clock,
+  Image as ImageIcon,
   LayoutDashboard,
   Loader2,
   LogOut,
@@ -34,6 +35,7 @@ import {
   OpsRoutesPanel,
   OpsSettingsPanel,
 } from '../components/OpsAdminPanels';
+import { OpsSiteItemsPanel } from '../components/OpsSiteItemsPanel';
 import { STATUS_FLOW } from '../data/site';
 import { formatKz } from '../data/tariffs';
 import { locationLabel, type GeoPoint, type LiveLocation } from '../utils/geo';
@@ -143,6 +145,7 @@ type Tab =
   | 'reconciliacao'
   | 'incidentes'
   | 'rotas'
+  | 'itens'
   | 'configuracoes'
   | 'operadores'
   | 'perfil';
@@ -154,6 +157,7 @@ const NAV: { key: Tab; label: string; icon: typeof LayoutDashboard; adminOnly?: 
   { key: 'reconciliacao', label: 'Reconciliação', icon: Scale },
   { key: 'incidentes', label: 'Incidentes', icon: AlertTriangle },
   { key: 'rotas', label: 'Rotas & Tarifas', icon: RouteIcon },
+  { key: 'itens', label: 'Itens do site', icon: ImageIcon, adminOnly: true },
   { key: 'configuracoes', label: 'Configurações', icon: Settings, adminOnly: true },
   { key: 'operadores', label: 'Operadores', icon: Users, adminOnly: true },
   { key: 'perfil', label: 'Perfil', icon: User },
@@ -890,6 +894,8 @@ const Ops = () => {
               )}
 
               {tab === 'rotas' && <OpsRoutesPanel />}
+
+              {tab === 'itens' && user?.role === 'admin' && <OpsSiteItemsPanel />}
 
               {tab === 'configuracoes' && user?.role === 'admin' && <OpsSettingsPanel />}
 

@@ -1,7 +1,7 @@
 ﻿import bcrypt from 'bcryptjs';
 import { env } from './config/env';
 import { db, saveNow, uid } from './store';
-import { Settings, User } from './types';
+import { Settings, SiteItem, User } from './types';
 import { DEFAULT_ROUTES } from './utils/tariff';
 
 const defaultSettings: Settings = {
@@ -27,6 +27,141 @@ const seedRoutes = () => {
     updatedAt: now,
   }));
   console.log('[seed] Rotas base criadas.');
+};
+
+const DEFAULT_SITE_ITEMS: Array<
+  Omit<SiteItem, 'createdAt' | 'updatedAt' | 'active'> & { active?: boolean }
+> = [
+  {
+    id: 'ta_chegar_kwik_huambo',
+    category: 'servico',
+    title: 'Tá Chegar Kwik - Huambo',
+    subtitle: 'Entregas urbanas na cidade do Huambo',
+    description:
+      'Recolha e entrega no mesmo dia por motorizada nas Zonas A (Centro), B (Intermédia) e C (Periferia), com duas rondas diárias.',
+    price: '1.500 – 3.500 Kz',
+    cta: 'Solicitar',
+    icon: 'bike',
+    route: 'urbano_a',
+    order: 0,
+  },
+  {
+    id: 'ta_chegar_kwik_luanda',
+    category: 'servico',
+    title: 'Tá Chegar Kwik Luanda',
+    subtitle: 'Recolhas e entregas na cidade de Luanda',
+    description:
+      'Serviço rápido de recolha e entrega em Luanda, com acompanhamento por WhatsApp e prova de entrega à porta.',
+    price: 'Sob consulta',
+    cta: 'Solicitar',
+    icon: 'swap',
+    route: 'enc_hl',
+    order: 1,
+  },
+  {
+    id: 'huambo_luanda',
+    category: 'servico',
+    title: 'Corredor Huambo ↔ Luanda',
+    subtitle: 'Porta-a-porta em ambos os sentidos',
+    description:
+      'Envie encomendas para Luanda ou receba compras feitas em lojas e fornecedores de Luanda directamente à sua porta no Huambo.',
+    price: 'Desde 5.000 Kz',
+    cta: 'Solicitar',
+    icon: 'swap',
+    route: 'enc_hl',
+    order: 2,
+  },
+  {
+    id: 'documento_express',
+    category: 'servico',
+    title: 'Documento Express',
+    subtitle: 'Tratamento prioritário e alta segurança',
+    description:
+      'Transporte selado de contratos, processos escolares, procurações e documentos originais com entrega em mão e registo do recebedor.',
+    price: 'Desde 5.000 Kz',
+    cta: 'Solicitar',
+    icon: 'file',
+    route: 'doc_hl',
+    order: 3,
+  },
+  {
+    id: 'business_delivery',
+    category: 'servico',
+    title: 'Logística Empresarial',
+    subtitle: 'Contratos mensais e recolhas programadas',
+    description:
+      'Distribuição dedicada para escritórios, clínicas, farmácias, bancos, escolas e consultoras com facturação mensal em conta empresarial.',
+    price: 'Planos B2B',
+    cta: 'Pedir proposta',
+    icon: 'building',
+    route: 'enc_hl',
+    order: 4,
+  },
+  {
+    id: 'droplink',
+    category: 'servico',
+    title: 'DropLink & E-commerce',
+    subtitle: 'Lojas online, WhatsApp e Pagamento na Entrega',
+    description:
+      'Recolha consolidada no fornecedor ou loja, entrega ao comprador final, cobrança na entrega (COD) e transferência diária ao comerciante.',
+    price: 'COD + Dropshipping',
+    cta: 'Ver modelo',
+    icon: 'cart',
+    route: 'enc_hl',
+    order: 5,
+  },
+  {
+    id: 'aereo_nacional',
+    category: 'servico',
+    title: 'Envio Aéreo & Rede Nacional',
+    subtitle: 'Benguela, Bié, Huíla e carga urgente',
+    description:
+      'Ligação rápida para outras províncias e envios aéreos sob orçamento, com conferência de peso, etiquetagem e valor declarado.',
+    price: 'Sob orçamento',
+    cta: 'Cotar envio',
+    icon: 'plane',
+    route: 'enc_hl',
+    order: 6,
+  },
+  {
+    id: 'zona_a',
+    category: 'zona',
+    title: 'Zona A',
+    subtitle: 'Centro e bairros próximos',
+    description: 'Centro e bairros próximos (1.500–2.000 Kz)',
+    order: 10,
+  },
+  {
+    id: 'zona_b',
+    category: 'zona',
+    title: 'Zona B',
+    subtitle: 'Bairros intermédios',
+    description: 'Bairros intermédios (2.000–2.500 Kz)',
+    order: 11,
+  },
+  {
+    id: 'zona_c',
+    category: 'zona',
+    title: 'Zona C',
+    subtitle: 'Periferia urbana',
+    description: 'Periferia urbana (2.500–3.500 Kz)',
+    order: 12,
+  },
+];
+
+const seedSiteItems = () => {
+  if (db.meta?.siteItemsSeeded) return;
+  const now = new Date().toISOString();
+  if (db.items.length === 0) {
+    db.items = DEFAULT_SITE_ITEMS.map((item) => ({
+      ...item,
+      active: item.active ?? true,
+      createdAt: now,
+      updatedAt: now,
+    }));
+    console.log('[seed] Itens do site criados.');
+  }
+  db.meta = { ...(db.meta || {}), siteItemsSeeded: true };
 };
 
 const seedKnowledge = () => {
@@ -186,6 +321,7 @@ export const seedInitialData = async () => {
   }
 
   seedRoutes();
+  seedSiteItems();
 
   if (db.knowledge.length === 0) {
     seedKnowledge();

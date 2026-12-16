@@ -27,7 +27,8 @@ const Footer = () => {
         <div>
           <h3 className="font-label text-label-md uppercase tracking-wide text-brand-orange">Serviços</h3>
           <ul className="mt-4 space-y-2 text-body-sm text-light-inverse-primary">
-            <li><Link to="/servicos" className="hover:text-white">Huambo Express</Link></li>
+            <li><Link to="/servicos" className="hover:text-white">Tá Chegar Kwik - Huambo</Link></li>
+            <li><Link to="/servicos" className="hover:text-white">Tá Chegar Kwik Luanda</Link></li>
             <li><Link to="/servicos" className="hover:text-white">Corredor Huambo ↔ Luanda</Link></li>
             <li><Link to="/servicos" className="hover:text-white">Documento Express</Link></li>
             <li><Link to="/empresas" className="hover:text-white">Logística Empresarial</Link></li>

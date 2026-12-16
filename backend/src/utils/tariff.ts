@@ -21,7 +21,8 @@ export const WEIGHTS: Record<WeightKey, { label: string; short: string }> = {
 };
 
 export const SERVICES: Record<string, { label: string; route: RouteKey }> = {
-  huambo_express: { label: 'Huambo Express (Urbano)', route: 'urbano_a' },
+  ta_chegar_kwik_huambo: { label: 'Tá Chegar Kwik - Huambo', route: 'urbano_a' },
+  ta_chegar_kwik_luanda: { label: 'Tá Chegar Kwik Luanda', route: 'enc_hl' },
   huambo_luanda: { label: 'Corredor Huambo ↔ Luanda', route: 'enc_hl' },
   documento_express: { label: 'Documento Express', route: 'doc_hl' },
   business_delivery: { label: 'Logística Empresarial', route: 'enc_hl' },

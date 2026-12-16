@@ -101,8 +101,25 @@ const PickupModal = ({
 }) => {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const { routes } = useSiteConfig();
+  const { routes, items, ready } = useSiteConfig();
   const availableRoutes = routes.length > 0 ? routes : DEFAULT_ROUTES;
+  const serviceOptions = useMemo(() => {
+    if (ready) {
+      const dynamic = items
+        .filter((item) => item.category === 'servico')
+        .map((item) => ({
+          key: item.id,
+          label: item.title,
+          route: item.route || SERVICES[item.id]?.route || '',
+        }));
+      if (dynamic.length > 0) return dynamic;
+    }
+    return PICKUP_SERVICE_OPTIONS.map((option) => ({
+      key: option.key,
+      label: option.label,
+      route: option.route,
+    }));
+  }, [items, ready]);
 
   const [senderName, setSenderName] = useState('');
   const [senderPhone, setSenderPhone] = useState('');
@@ -149,8 +166,19 @@ const PickupModal = ({
     setReceiverName('');
     setReceiverPhone('');
     setDeliveryAddress('');
-    const nextService = prefill?.serviceKey || 'huambo_luanda';
-    const preferredRoute = prefill?.route || SERVICES[nextService]?.route;
+    const dynamicServices = ready
+      ? items.filter((item) => item.category === 'servico')
+      : [];
+    const fallbackService =
+      dynamicServices.length === 0 ||
+      dynamicServices.some((item) => item.id === 'huambo_luanda')
+        ? 'huambo_luanda'
+        : dynamicServices[0].id;
+    const nextService = prefill?.serviceKey || fallbackService;
+    const preferredRoute =
+      prefill?.route ||
+      dynamicServices.find((item) => item.id === nextService)?.route ||
+      SERVICES[nextService]?.route;
     const nextRoute =
       preferredRoute && availableRoutes.some((item) => item.id === preferredRoute)
         ? preferredRoute
@@ -168,7 +196,7 @@ const PickupModal = ({
     setCodValue(String(prefill?.codValue ?? 30000));
     setPaymentMethod('Multicaixa Express');
     setDeclaredValue('0');
-  }, [open, prefill, user]);
+  }, [open, prefill, user, items, ready]);
 
   const selectedRoute =
     availableRoutes.find((item) => item.id === route) || availableRoutes[0] || DEFAULT_ROUTES[0];
@@ -191,7 +219,8 @@ const PickupModal = ({
 
   const handleServiceChange = (next: string) => {
     setServiceKey(next);
-    const preferredRoute = SERVICES[next]?.route;
+    const preferredRoute =
+      serviceOptions.find((option) => option.key === next)?.route || SERVICES[next]?.route;
     const nextRoute =
       preferredRoute && availableRoutes.some((item) => item.id === preferredRoute)
         ? preferredRoute
@@ -232,6 +261,10 @@ const PickupModal = ({
           city: receiverLocation.municipality,
         },
         serviceKey,
+        service:
+          serviceOptions.find((option) => option.key === serviceKey)?.label ||
+          SERVICES[serviceKey]?.label ||
+          'Corredor Huambo ↔ Luanda',
         route: selectedRoute.id,
         weight,
         priority,
@@ -415,7 +448,7 @@ const PickupModal = ({
                   onChange={(event) => handleServiceChange(event.target.value)}
                   className="field"
                 >
-                  {PICKUP_SERVICE_OPTIONS.map((option) => (
+                  {serviceOptions.map((option) => (
                     <option key={option.key} value={option.key}>
                       {option.label}
                     </option>

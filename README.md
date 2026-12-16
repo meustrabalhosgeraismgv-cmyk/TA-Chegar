@@ -23,7 +23,7 @@ frontend/  SPA React (website, portal do cliente, operações, gestão TI e esta
 - **Cliente (`client`):** criado apenas pelo auto-registo no site; acede ao portal, encomendas e perfil.
 - **Estafeta (`agent`):** criado pelo TI/Administrador no painel de operações; acede à aplicação do estafeta.
 - **Operador (`operator`):** criado pelo TI/Administrador; acede ao painel de operações, encomendas, manifestos, reconciliação, incidentes e gestão de rotas/tarifas.
-- **TI / Administrador (`admin`):** conta operadora inicial definida por `ADMIN_EMAIL`; além das funções do operador, gere operadores, configurações institucionais e credenciais de qualquer operador.
+- **TI / Administrador (`admin`):** conta operadora inicial definida por `ADMIN_EMAIL`; além das funções do operador, gere operadores, configurações institucionais, itens do site (serviços, zonas e outros conteúdos com imagem) e credenciais de qualquer operador.
 
 O registo público cria sempre uma conta de cliente, mesmo que o pedido inclua outro perfil.
 
@@ -31,7 +31,16 @@ O registo público cria sempre uma conta de cliente, mesmo que o pedido inclua o
 
 As rotas são configuradas no painel **Operações → Rotas & Tarifas** e guardadas na base de dados. Cada rota define nome, nome curto, províncias, preço base, preços opcionais por peso (`small`, `med`, `large`) e estado activo. O simulador, a tabela pública de tarifas, a cotação e a criação de encomendas usam apenas rotas activas. A urgência acresce 25% e o COD tem comissão de 5%.
 
-A base arranca limpa: sem encomendas, manifestos, incidentes ou contas de demonstração. A primeira execução cria apenas o operador TI, as rotas base, as configurações e a base de conhecimento do assistente.
+A base arranca limpa: sem encomendas, manifestos, incidentes ou contas de demonstração. A primeira execução cria apenas o operador TI, as rotas base, as configurações, os itens públicos base (serviços, incluindo **Tá Chegar Kwik - Huambo** e **Tá Chegar Kwik Luanda**, e zonas) e a base de conhecimento do assistente.
+
+## Itens do site e imagens
+
+O Administrador gere os conteúdos públicos em **Operações → Itens do site** (API `/api/ops/site-items`, apenas `admin`). Cada item tem categoria (`servico`, `zona` ou `geral`), título, subtítulo, descrição, preço/etiqueta, texto de botão, link, ícone, imagem opcional, rota associada, ordem e visibilidade.
+
+- Serviços activos aparecem no site, no modal de recolha e como opções de serviço; a rota associada é pré-selecionada.
+- Zonas activas aparecem na página inicial e em Cobertura.
+- Outros itens activos aparecem na página de Serviços.
+- A imagem pode ser carregada do dispositivo (JPG/PNG/WEBP, optimizada no navegador e guardada como data URL) ou indicada por URL. O endpoint público `/api/config` devolve apenas itens activos, ordenados por `order`.
 
 ## Instalação e execução
 

@@ -25,7 +25,15 @@ import {
 import { usePickup } from '../components/PickupModal';
 import CtaBand from '../components/CtaBand';
 import { useSiteConfig, whatsappFor } from '../services/SiteConfig';
-import { DAILY_SCHEDULE, PILLARS, SERVICE_CARDS, TESTIMONIALS, ZONES } from '../data/site';
+import {
+  DAILY_SCHEDULE,
+  PILLARS,
+  TESTIMONIALS,
+  serviceCardFromItem,
+  staticServiceCards,
+  staticZones,
+  zoneCardFromItem,
+} from '../data/site';
 
 const ICONS: Record<string, LucideIcon> = {
   bolt: Zap,
@@ -38,6 +46,7 @@ const ICONS: Record<string, LucideIcon> = {
   building: Building2,
   cart: ShoppingCart,
   plane: Plane,
+  package: Package,
 };
 
 const HERO_STATS = [
@@ -62,12 +71,18 @@ const SectionLabel = ({ children }: { children: string }) => (
 );
 
 const Home = () => {
-  const { settings } = useSiteConfig();
+  const { settings, items, ready } = useSiteConfig();
   const { openPickup } = usePickup();
   const navigate = useNavigate();
   const [trackCode, setTrackCode] = useState('');
 
-  const previewServices = [SERVICE_CARDS[0], SERVICE_CARDS[1], SERVICE_CARDS[4]];
+  const serviceCards = ready
+    ? items.filter((item) => item.category === 'servico').map(serviceCardFromItem)
+    : staticServiceCards();
+  const zones = ready
+    ? items.filter((item) => item.category === 'zona').map(zoneCardFromItem)
+    : staticZones();
+  const previewServices = serviceCards.slice(0, 3);
 
   return (
     <div>
@@ -190,9 +205,17 @@ const Home = () => {
               const Icon = ICONS[service.icon] ?? Package;
               return (
                 <article
-                  key={service.title}
+                  key={service.serviceKey}
                   className="flex flex-col rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-5"
                 >
+                  {service.image && (
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="mb-4 h-40 w-full rounded object-cover"
+                      loading="lazy"
+                    />
+                  )}
                   <div className="flex items-start justify-between gap-3">
                     <span className="grid h-11 w-11 place-items-center rounded bg-brand-navy text-brand-orange">
                       <Icon className="h-5 w-5" />
@@ -208,7 +231,12 @@ const Home = () => {
                   </p>
                   <button
                     type="button"
-                    onClick={() => openPickup({ serviceKey: service.serviceKey })}
+                    onClick={() =>
+                      openPickup({
+                        serviceKey: service.serviceKey,
+                        route: service.route || undefined,
+                      })
+                    }
                     className="mt-4 inline-flex items-center gap-1.5 font-label text-label-md font-semibold text-light-secondary hover:text-brand-orange-hover"
                   >
                     {service.cta}
@@ -327,11 +355,23 @@ const Home = () => {
             </p>
 
             <div className="mt-6 divide-y divide-light-outline-variant rounded-lg border border-light-outline-variant bg-white">
-              {ZONES.map((zone) => (
+              {zones.map((zone) => (
                 <div key={zone.name} className="flex items-center gap-3 px-4 py-3">
-                  <MapPin className="h-4 w-4 shrink-0 text-brand-orange" />
+                  {zone.image ? (
+                    <img
+                      src={zone.image}
+                      alt={zone.name}
+                      className="h-10 w-10 shrink-0 rounded object-cover"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <MapPin className="h-4 w-4 shrink-0 text-brand-orange" />
+                  )}
                   <div>
                     <p className="font-label text-label-md font-bold text-brand-navy">{zone.name}</p>
+                    {zone.subtitle && (
+                      <p className="text-label-sm text-light-secondary">{zone.subtitle}</p>
+                    )}
                     <p className="text-body-sm text-light-on-surface-variant">{zone.detail}</p>
                   </div>
                 </div>

@@ -3,7 +3,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { authenticate, requireRole } from '../middleware/auth';
 import { db, save, uid } from '../store';
-import { RouteDefinition, User } from '../types';
+import { RouteDefinition, SiteItem, User } from '../types';
 import { AppError } from '../utils/AppError';
 import { asyncHandler } from '../utils/asyncHandler';
 import { normalizePhone } from '../utils/format';
@@ -138,6 +138,126 @@ router.delete(
       throw new AppError('Não é possível eliminar a única rota activa.', 400);
     }
     db.routes.splice(index, 1);
+    save();
+    res.json({ ok: true });
+  })
+);
+
+const siteImageSchema = z
+  .string()
+  .trim()
+  .max(900000, 'A imagem é demasiado grande. Utilize uma imagem mais leve.')
+  .refine(
+    (value) =>
+      value === '' ||
+      /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value) ||
+      /^https?:\/\/\S+$/i.test(value) ||
+      /^\/(?!\/)\S*$/.test(value),
+    'Imagem inválida. Envie JPG, PNG ou WEBP, ou indique um URL válido.'
+  );
+
+const siteItemSchema = z.object({
+  category: z.enum(['servico', 'zona', 'geral']),
+  title: z.string().trim().min(2, 'Indique o título do item.').max(140),
+  subtitle: z.string().trim().max(200).optional(),
+  description: z.string().trim().max(2500).optional(),
+  price: z.string().trim().max(80).optional(),
+  cta: z.string().trim().max(60).optional(),
+  link: z.string().trim().max(320).optional(),
+  icon: z.string().trim().max(40).optional(),
+  image: siteImageSchema.optional(),
+  route: z.string().trim().max(80).optional(),
+  active: z.boolean().optional(),
+  order: z.coerce.number().int().min(0).max(9999).optional(),
+});
+
+const siteItemUpdateSchema = siteItemSchema.partial();
+
+const assertItemRoute = (route?: string) => {
+  const value = route?.trim();
+  if (value && !db.routes.some((item) => item.id === value)) {
+    throw new AppError('A rota associada não existe.', 400);
+  }
+};
+
+router.get('/site-items', adminOnly, (_req, res) => {
+  const items = [...db.items].sort(
+    (a, b) => a.order - b.order || a.createdAt.localeCompare(b.createdAt)
+  );
+  res.json({ items });
+});
+
+router.post(
+  '/site-items',
+  adminOnly,
+  asyncHandler(async (req, res) => {
+    const data = siteItemSchema.parse(req.body);
+    assertItemRoute(data.route);
+    const baseSlug = `${data.category}_${slugifyRoute(data.title)}`;
+    let id = baseSlug;
+    let suffix = 2;
+    while (db.items.some((item) => item.id === id)) {
+      id = `${baseSlug}_${suffix}`;
+      suffix += 1;
+    }
+    const now = new Date().toISOString();
+    const item: SiteItem = {
+      id,
+      category: data.category,
+      title: data.title.trim(),
+      subtitle: data.subtitle?.trim() || '',
+      description: data.description?.trim() || '',
+      price: data.price?.trim() || undefined,
+      cta: data.cta?.trim() || undefined,
+      link: data.link?.trim() || undefined,
+      icon: data.icon?.trim() || undefined,
+      image: data.image?.trim() || undefined,
+      route: data.route?.trim() || undefined,
+      active: data.active ?? true,
+      order: data.order ?? 0,
+      createdAt: now,
+      updatedAt: now,
+    };
+    db.items.push(item);
+    save();
+    res.status(201).json({ item });
+  })
+);
+
+router.patch(
+  '/site-items/:id',
+  adminOnly,
+  asyncHandler(async (req, res) => {
+    const data = siteItemUpdateSchema.parse(req.body);
+    const item = db.items.find((entry) => entry.id === req.params.id);
+    if (!item) throw new AppError('Item do site não encontrado.', 404);
+    if (data.route !== undefined) assertItemRoute(data.route);
+
+    if (data.category !== undefined) item.category = data.category;
+    if (data.title !== undefined) item.title = data.title.trim();
+    if (data.subtitle !== undefined) item.subtitle = data.subtitle.trim();
+    if (data.description !== undefined) item.description = data.description.trim();
+    if (data.price !== undefined) item.price = data.price.trim() || undefined;
+    if (data.cta !== undefined) item.cta = data.cta.trim() || undefined;
+    if (data.link !== undefined) item.link = data.link.trim() || undefined;
+    if (data.icon !== undefined) item.icon = data.icon.trim() || undefined;
+    if (data.image !== undefined) item.image = data.image.trim() || undefined;
+    if (data.route !== undefined) item.route = data.route.trim() || undefined;
+    if (data.active !== undefined) item.active = data.active;
+    if (data.order !== undefined) item.order = data.order;
+    item.updatedAt = new Date().toISOString();
+    save();
+    res.json({ item });
+  })
+);
+
+router.delete(
+  '/site-items/:id',
+  adminOnly,
+  asyncHandler(async (req, res) => {
+    const index = db.items.findIndex((entry) => entry.id === req.params.id);
+    if (index === -1) throw new AppError('Item do site não encontrado.', 404);
+    db.items.splice(index, 1);
     save();
     res.json({ ok: true });
   })

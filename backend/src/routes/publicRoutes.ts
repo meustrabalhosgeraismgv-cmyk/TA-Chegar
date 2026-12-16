@@ -91,9 +91,29 @@ const publicRoute = (route: RouteDefinition) => ({
 });
 
 router.get('/config', (_req, res) => {
+  const routes = activeRoutes();
+  const activeRouteIds = new Set(routes.map((route) => route.id));
+  const items = db.items
+    .filter((item) => item.active)
+    .sort((a, b) => a.order - b.order || a.createdAt.localeCompare(b.createdAt))
+    .map((item) => ({
+      id: item.id,
+      category: item.category,
+      title: item.title,
+      subtitle: item.subtitle,
+      description: item.description,
+      price: item.price || '',
+      cta: item.cta || '',
+      link: item.link || '',
+      icon: item.icon || '',
+      image: item.image || '',
+      route: item.route && activeRouteIds.has(item.route) ? item.route : '',
+      order: item.order,
+    }));
   res.json({
     settings: db.settings,
-    routes: activeRoutes().map(publicRoute),
+    routes: routes.map(publicRoute),
+    items,
   });
 });
 

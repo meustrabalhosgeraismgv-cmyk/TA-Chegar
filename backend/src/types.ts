@@ -179,6 +179,26 @@ export interface ShiftChecklist {
   at: string;
 }
 
+export type SiteItemCategory = 'servico' | 'zona' | 'geral';
+
+export interface SiteItem {
+  id: string;
+  category: SiteItemCategory;
+  title: string;
+  subtitle: string;
+  description: string;
+  price?: string;
+  cta?: string;
+  link?: string;
+  icon?: string;
+  image?: string;
+  route?: string;
+  active: boolean;
+  order: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface Settings {
   brandName: string;
   legalName: string;
@@ -202,5 +222,9 @@ export interface DB {
   knowledge: AssistantKnowledge[];
   checklists: ShiftChecklist[];
   routes: RouteDefinition[];
+  items: SiteItem[];
   settings: Settings;
+  meta?: {
+    siteItemsSeeded?: boolean;
+  };
 }

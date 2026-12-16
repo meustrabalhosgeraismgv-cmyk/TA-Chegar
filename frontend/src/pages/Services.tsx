@@ -9,12 +9,14 @@ import {
   Package,
   Plane,
   ShoppingCart,
+  Truck,
   type LucideIcon,
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import CtaBand from '../components/CtaBand';
 import { usePickup } from '../components/PickupModal';
-import { SERVICE_CARDS } from '../data/site';
+import { useSiteConfig } from '../services/SiteConfig';
+import { serviceCardFromItem, staticServiceCards } from '../data/site';
 
 const ICONS: Record<string, LucideIcon> = {
   bike: Bike,
@@ -23,6 +25,8 @@ const ICONS: Record<string, LucideIcon> = {
   building: Building2,
   cart: ShoppingCart,
   plane: Plane,
+  package: Package,
+  truck: Truck,
 };
 
 const STEPS = [
@@ -58,6 +62,11 @@ const PROFILES = [
 
 const Services = () => {
   const { openPickup } = usePickup();
+  const { items, ready } = useSiteConfig();
+  const serviceCards = ready
+    ? items.filter((item) => item.category === 'servico').map(serviceCardFromItem)
+    : staticServiceCards();
+  const generalItems = ready ? items.filter((item) => item.category === 'geral') : [];
 
   return (
     <div>
@@ -71,13 +80,21 @@ const Services = () => {
       <section className="bg-light-surface py-12 lg:py-16">
         <div className="container-page">
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {SERVICE_CARDS.map((service) => {
+            {serviceCards.map((service) => {
               const Icon = ICONS[service.icon] ?? Package;
               return (
                 <article
-                  key={service.title}
+                  key={service.serviceKey}
                   className="flex flex-col rounded-lg border border-light-outline-variant bg-white p-5"
                 >
+                  {service.image && (
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="mb-4 h-40 w-full rounded object-cover"
+                      loading="lazy"
+                    />
+                  )}
                   <div className="flex items-start justify-between gap-3">
                     <span className="grid h-11 w-11 place-items-center rounded bg-brand-navy text-brand-orange">
                       <Icon className="h-5 w-5" />
@@ -93,7 +110,12 @@ const Services = () => {
                   </p>
                   <button
                     type="button"
-                    onClick={() => openPickup({ serviceKey: service.serviceKey })}
+                    onClick={() =>
+                      openPickup({
+                        serviceKey: service.serviceKey,
+                        route: service.route || undefined,
+                      })
+                    }
                     className="mt-4 inline-flex items-center gap-1.5 self-start font-label text-label-md font-semibold text-light-secondary hover:text-brand-orange-hover"
                   >
                     {service.cta}
@@ -115,6 +137,76 @@ const Services = () => {
           </div>
         </div>
       </section>
+
+      {generalItems.length > 0 && (
+        <section className="border-t border-light-outline-variant bg-light-surface-container-lowest py-12 lg:py-16">
+          <div className="container-page">
+            <div className="max-w-2xl">
+              <p className="flex items-center gap-2 text-label-sm font-semibold uppercase tracking-[0.16em] text-light-secondary">
+                <span className="h-px w-6 bg-light-secondary" aria-hidden="true" />
+                Outros itens
+              </p>
+              <h2 className="section-title mt-3">Novidades e informações</h2>
+            </div>
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {generalItems.map((item) => (
+                <article
+                  key={item.id}
+                  className="flex flex-col overflow-hidden rounded-lg border border-light-outline-variant bg-white"
+                >
+                  {item.image && (
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="h-44 w-full object-cover"
+                      loading="lazy"
+                    />
+                  )}
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="font-headline text-title-lg text-brand-navy">{item.title}</h3>
+                      {item.price && (
+                        <span className="shrink-0 rounded border border-light-outline-variant bg-light-surface-container px-2.5 py-1 text-[11px] font-semibold text-brand-navy">
+                          {item.price}
+                        </span>
+                      )}
+                    </div>
+                    {item.subtitle && (
+                      <p className="mt-1 text-label-md text-light-secondary">{item.subtitle}</p>
+                    )}
+                    {item.description && (
+                      <p className="mt-2 flex-1 text-body-sm text-light-on-surface-variant">
+                        {item.description}
+                      </p>
+                    )}
+                    {item.link && (item.link.startsWith('/') || item.link.startsWith('http')) && (
+                      item.link.startsWith('http') ? (
+                        <a
+                          href={item.link}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-4 inline-flex items-center gap-1.5 self-start font-label text-label-md font-semibold text-light-secondary hover:text-brand-orange-hover"
+                        >
+                          {item.cta || 'Saber mais'}
+                          <ArrowRight className="h-4 w-4" />
+                        </a>
+                      ) : (
+                        <Link
+                          to={item.link}
+                          className="mt-4 inline-flex items-center gap-1.5 self-start font-label text-label-md font-semibold text-light-secondary hover:text-brand-orange-hover"
+                        >
+                          {item.cta || 'Saber mais'}
+                          <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      )
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="border-y border-light-outline-variant bg-light-surface-container-lowest py-12 lg:py-16">
         <div className="container-page">

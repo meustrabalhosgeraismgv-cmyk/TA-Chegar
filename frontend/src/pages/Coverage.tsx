@@ -2,43 +2,33 @@ import { Clock, MapPin, Timer } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import CtaBand from '../components/CtaBand';
 import { useSiteConfig } from '../services/SiteConfig';
-import { DAILY_SCHEDULE, EXPEDITIONS, ZONES } from '../data/site';
-
-const ROUTES = [
-  {
-    route: 'Huambo urbano (Zonas A, B e C)',
-    time: 'Mesmo dia',
-    note: 'Duas rondas diárias, recolha e entrega porta-a-porta.',
-  },
-  {
-    route: 'Documento Huambo ↔ Luanda',
-    time: '1 dia útil',
-    note: 'Fecho às 18h00, entrega em mão na manhã seguinte.',
-  },
-  {
-    route: 'Encomenda Huambo ↔ Luanda',
-    time: '1–2 dias úteis',
-    note: 'Conforme peso, volume e manifesto da expedição.',
-  },
-  {
-    route: 'Luanda urbano (recolha e entrega)',
-    time: '1 dia útil',
-    note: 'Operação com estafeta parceiro e prova de entrega.',
-  },
-  {
-    route: 'Benguela, Bié e Huíla',
-    time: 'Sob consulta',
-    note: 'Rede parceira com prazo confirmado no pedido.',
-  },
-  {
-    route: 'Aéreo e carga especial',
-    time: 'Sob orçamento',
-    note: 'Conferência de peso e valor declarado obrigatória.',
-  },
-];
+import {
+  DAILY_SCHEDULE,
+  EXPEDITIONS,
+  staticZones,
+  zoneCardFromItem,
+} from '../data/site';
+import { formatKz } from '../data/tariffs';
 
 const Coverage = () => {
-  const { settings } = useSiteConfig();
+  const { settings, routes, items, ready } = useSiteConfig();
+  const zones = ready
+    ? items.filter((item) => item.category === 'zona').map(zoneCardFromItem)
+    : staticZones();
+  const routeRows = routes.map((route) => ({
+    id: route.id,
+    route: route.label,
+    time: route.label.toLowerCase().includes('urbano') ? 'Mesmo dia' : 'Sob consulta',
+    note: [
+      route.short,
+      route.originProvince && route.destinationProvince
+        ? `${route.originProvince} → ${route.destinationProvince}`
+        : '',
+      `Tarifa base ${formatKz(route.basePrice)}`,
+    ]
+      .filter(Boolean)
+      .join(' · '),
+  }));
 
   return (
     <div>
@@ -52,16 +42,29 @@ const Coverage = () => {
       <section className="bg-light-surface py-12 lg:py-16">
         <div className="container-page">
           <div className="grid gap-4 md:grid-cols-3">
-            {ZONES.map((zone) => (
+            {zones.map((zone) => (
               <article
                 key={zone.name}
-                className="rounded-lg border border-light-outline-variant bg-white p-5"
+                className="overflow-hidden rounded-lg border border-light-outline-variant bg-white"
               >
-                <span className="grid h-10 w-10 place-items-center rounded bg-brand-orange-tint text-light-secondary">
-                  <MapPin className="h-5 w-5" />
-                </span>
-                <h2 className="mt-3 font-headline text-title-lg text-brand-navy">{zone.name}</h2>
-                <p className="mt-1 text-body-sm text-light-on-surface-variant">{zone.detail}</p>
+                {zone.image && (
+                  <img
+                    src={zone.image}
+                    alt={zone.name}
+                    className="h-36 w-full object-cover"
+                    loading="lazy"
+                  />
+                )}
+                <div className="p-5">
+                  <span className="grid h-10 w-10 place-items-center rounded bg-brand-orange-tint text-light-secondary">
+                    <MapPin className="h-5 w-5" />
+                  </span>
+                  <h2 className="mt-3 font-headline text-title-lg text-brand-navy">{zone.name}</h2>
+                  {zone.subtitle && (
+                    <p className="mt-1 text-label-md text-light-secondary">{zone.subtitle}</p>
+                  )}
+                  <p className="mt-1 text-body-sm text-light-on-surface-variant">{zone.detail}</p>
+                </div>
               </article>
             ))}
           </div>
@@ -83,15 +86,23 @@ const Coverage = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {ROUTES.map((item) => (
-                    <tr key={item.route}>
-                      <td className="font-medium text-brand-navy">{item.route}</td>
-                      <td className="whitespace-nowrap font-mono text-mono-sm text-light-secondary">
-                        {item.time}
+                  {routeRows.length === 0 ? (
+                    <tr>
+                      <td colSpan={3} className="py-6 text-center text-light-on-surface-variant">
+                        Sem rotas ativas de momento.
                       </td>
-                      <td className="text-light-on-surface-variant">{item.note}</td>
                     </tr>
-                  ))}
+                  ) : (
+                    routeRows.map((item) => (
+                      <tr key={item.id}>
+                        <td className="font-medium text-brand-navy">{item.route}</td>
+                        <td className="whitespace-nowrap font-mono text-mono-sm text-light-secondary">
+                          {item.time}
+                        </td>
+                        <td className="text-light-on-surface-variant">{item.note}</td>
+                      </tr>
+                    ))
+                  )}
                 </tbody>
               </table>
             </div>

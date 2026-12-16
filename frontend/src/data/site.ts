@@ -1,3 +1,23 @@
+export type SiteItemCategory = 'servico' | 'zona' | 'geral';
+
+export interface SiteItem {
+  id: string;
+  category: SiteItemCategory;
+  title: string;
+  subtitle: string;
+  description: string;
+  price: string;
+  cta: string;
+  link: string;
+  icon: string;
+  image: string;
+  route: string;
+  order: number;
+  active?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export const STATUS_FLOW = [
   'Pedido recebido',
   'Recolha agendada',
@@ -24,14 +44,26 @@ export const PILLARS = [
 
 export const SERVICE_CARDS = [
   {
-    title: 'Huambo Express',
+    title: 'Tá Chegar Kwik - Huambo',
     subtitle: 'Entregas urbanas na cidade do Huambo',
     description:
       'Recolha e entrega no mesmo dia por motorizada nas Zonas A (Centro), B (Intermédia) e C (Periferia), com duas rondas diárias.',
     price: '1.500 – 3.500 Kz',
     cta: 'Solicitar',
-    serviceKey: 'huambo_express',
+    serviceKey: 'ta_chegar_kwik_huambo',
     icon: 'bike',
+    route: 'urbano_a',
+  },
+  {
+    title: 'Tá Chegar Kwik Luanda',
+    subtitle: 'Recolhas e entregas na cidade de Luanda',
+    description:
+      'Serviço rápido de recolha e entrega em Luanda, com acompanhamento por WhatsApp e prova de entrega à porta.',
+    price: 'Sob consulta',
+    cta: 'Solicitar',
+    serviceKey: 'ta_chegar_kwik_luanda',
+    icon: 'swap',
+    route: 'enc_hl',
   },
   {
     title: 'Corredor Huambo ↔ Luanda',
@@ -42,6 +74,7 @@ export const SERVICE_CARDS = [
     cta: 'Solicitar',
     serviceKey: 'huambo_luanda',
     icon: 'swap',
+    route: 'enc_hl',
   },
   {
     title: 'Documento Express',
@@ -52,6 +85,7 @@ export const SERVICE_CARDS = [
     cta: 'Solicitar',
     serviceKey: 'documento_express',
     icon: 'file',
+    route: 'doc_hl',
   },
   {
     title: 'Logística Empresarial',
@@ -62,6 +96,7 @@ export const SERVICE_CARDS = [
     cta: 'Pedir proposta',
     serviceKey: 'business_delivery',
     icon: 'building',
+    route: 'enc_hl',
   },
   {
     title: 'DropLink & E-commerce',
@@ -72,6 +107,7 @@ export const SERVICE_CARDS = [
     cta: 'Ver modelo',
     serviceKey: 'droplink',
     icon: 'cart',
+    route: 'enc_hl',
   },
   {
     title: 'Envio Aéreo & Rede Nacional',
@@ -82,6 +118,7 @@ export const SERVICE_CARDS = [
     cta: 'Cotar envio',
     serviceKey: 'aereo_nacional',
     icon: 'plane',
+    route: 'enc_hl',
   },
 ];
 
@@ -146,10 +183,55 @@ export const TESTIMONIALS = [
 ];
 
 export const PICKUP_SERVICE_OPTIONS = [
-  { key: 'huambo_express', label: 'Huambo Express (Urbano)' },
-  { key: 'huambo_luanda', label: 'Corredor Huambo ↔ Luanda' },
-  { key: 'documento_express', label: 'Documento Express' },
-  { key: 'business_delivery', label: 'Logística Empresarial' },
-  { key: 'droplink', label: 'DropLink & E-commerce (COD)' },
-  { key: 'aereo_nacional', label: 'Envio Aéreo / Nacional' },
+  { key: 'ta_chegar_kwik_huambo', label: 'Tá Chegar Kwik - Huambo', route: 'urbano_a' },
+  { key: 'ta_chegar_kwik_luanda', label: 'Tá Chegar Kwik Luanda', route: 'enc_hl' },
+  { key: 'huambo_luanda', label: 'Corredor Huambo ↔ Luanda', route: 'enc_hl' },
+  { key: 'documento_express', label: 'Documento Express', route: 'doc_hl' },
+  { key: 'business_delivery', label: 'Logística Empresarial', route: 'enc_hl' },
+  { key: 'droplink', label: 'DropLink & E-commerce (COD)', route: 'enc_hl' },
+  { key: 'aereo_nacional', label: 'Envio Aéreo / Nacional', route: 'enc_hl' },
 ];
+
+export interface ServiceCard {
+  title: string;
+  subtitle: string;
+  description: string;
+  price: string;
+  cta: string;
+  serviceKey: string;
+  icon: string;
+  route: string;
+  image: string;
+}
+
+export interface ZoneCard {
+  name: string;
+  subtitle: string;
+  detail: string;
+  image: string;
+}
+
+export const serviceCardFromItem = (item: SiteItem): ServiceCard => ({
+  title: item.title,
+  subtitle: item.subtitle,
+  description: item.description,
+  price: item.price || 'Sob consulta',
+  cta: item.cta || 'Solicitar',
+  serviceKey: item.id,
+  icon: item.icon || 'package',
+  route: item.route || '',
+  image: item.image || '',
+});
+
+export const zoneCardFromItem = (item: SiteItem): ZoneCard => ({
+  name: item.title,
+  subtitle: item.subtitle,
+  detail: item.description || item.subtitle,
+  image: item.image || '',
+});
+
+export const staticServiceCards = (): ServiceCard[] =>
+  SERVICE_CARDS.map((card) => ({ ...card, image: '' }));
+
+export const staticZones = (): ZoneCard[] =>
+  ZONES.map((zone) => ({ ...zone, subtitle: '', image: '' }));
